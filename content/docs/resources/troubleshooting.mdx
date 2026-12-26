@@ -1,0 +1,42 @@
+---
+title: Troubleshooting
+description: Diagnose and resolve common issues with search indexing, Mermaid diagrams, themes, and builds.
+keywords: [troubleshooting, debug, fix, errors, search, mermaid, hydration]
+---
+
+## Search modal shows empty or outdated results
+
+Run the indexer manually to verify `public/search-index.json` contains your latest `.mdx` changes:
+
+```bash filename="terminal"
+npm run build:search
+```
+
+## Theme switcher hydration mismatch warning
+
+Make sure theme-dependent UI icons wait until the component has mounted on the client (`useEffect(() => setMounted(true), [])`), matching the pattern inside `components/ThemeSwitcher.jsx`.
+
+## Mermaid diagram fails to render
+
+Double-check your fenced diagram syntax (for example, avoid unquoted node labels containing parentheses or brackets):
+
+```mermaid filename="Valid quoted label"
+flowchart LR
+  A["Step 1 (Quoted)"] --> B["Step 2 (Safe)"]
+```
+
+## Build fails due to MDX syntax error
+
+Common MDX pitfalls include:
+
+- Unclosed JSX tags (`<Callout>` without `</Callout>`).
+- Raw `<` or `{` characters in prose (escape them or wrap them in backticks like `` `<Tag>` ``).
+- Invalid YAML indentation inside frontmatter.
+
+## Port 3000 is already in use
+
+Start the dev server on an alternate port:
+
+```bash
+npx next dev -p 3001
+```

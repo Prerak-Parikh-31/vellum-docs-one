@@ -1,0 +1,54 @@
+---
+title: Authentication
+description: Illustrative guide showing how to structure authenticated documentation workflows and protect client tokens.
+keywords: [auth, authentication, bearer, token, security, example]
+---
+
+This guide demonstrates general best practices for handling authentication in a sample client application interacting with placeholder API endpoints.
+
+<Callout type="warning" title="Illustrative Example Only">
+  Vellum Docs itself is a static public documentation site and does not include a built-in auth server. All tokens and URLs below (`api.example.com`) are synthetic placeholders.
+</Callout>
+
+## Token flow diagram
+
+```mermaid filename="Illustrative bearer token flow"
+flowchart LR
+  Client["Web App"] -->|"1. Sign-in request"| Auth["Auth Service (Example)"]
+  Auth -->|"2. Short-lived token"| Client
+  Client -->|"3. Authorization: Bearer <token>"| API["api.example.com/v1"]
+  API -->|"4. 200 JSON / 401 Unauthorized"| Client
+```
+
+## Server-side fetch helper (example)
+
+Always read API secrets from server-only environment variables (`process.env.EXAMPLE_API_TOKEN`) rather than exposing them in browser bundles:
+
+```javascript filename="lib/example-client.js" lineNumbers
+export async function fetchSampleResource(resourcePath) {
+  const token = process.env.EXAMPLE_API_TOKEN;
+  if (!token) {
+    throw new Error('Missing EXAMPLE_API_TOKEN in server environment.');
+  }
+
+  const response = await fetch(`https://api.example.com/v1${resourcePath}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/json',
+    },
+    cache: 'no-store',
+  });
+
+  if (!response.ok) {
+    throw new Error(`Sample API request failed: ${response.status}`);
+  }
+  return response.json();
+}
+```
+
+## Security checklist
+
+- Never commit `.env.local` files or raw bearer tokens to Git.
+- Rotate placeholder keys regularly when integrating with a real backend.
+- Prefer HTTP-only `SameSite=Lax` cookies for browser session flows.
+- Validate and sanitize user inputs on both client and server boundaries.

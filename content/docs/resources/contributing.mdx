@@ -1,0 +1,30 @@
+---
+title: Contributing
+description: Guidelines for contributing new documentation pages, interactive examples, and UI improvements.
+keywords: [contributing, pull request, guidelines, docs, workflow]
+---
+
+Contributions to documentation clarity, accessibility, and interactive component demos are welcome.
+
+## Documentation style guide
+
+1. Use clear, concise, active-voice headings.
+2. Include working copyable code examples wherever possible.
+3. Label fictional endpoints and sample data explicitly as illustrative examples.
+4. Keep lines scannable using tables, bullet lists, and callouts sparingly.
+
+## Local contribution workflow
+
+```bash filename="terminal"
+git checkout -b docs/improve-search-guide
+npm run build:search
+npm run lint
+npm run build
+```
+
+## Pull request checklist
+
+- [ ] Only `.js`, `.jsx`, `.mjs`, `.css`, `.json`, or `.mdx` files added (no TypeScript).
+- [ ] All interactive examples tested in both Light and Dark themes.
+- [ ] Keyboard navigation and mobile responsiveness verified.
+- [ ] `npm run lint` and `npm run build` succeed with zero errors.

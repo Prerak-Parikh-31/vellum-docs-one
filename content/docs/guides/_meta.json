@@ -1,0 +1,14 @@
+{
+  "title": "Guides",
+  "description": "Step-by-step patterns for usage, authentication, integration, customization, and deployment.",
+  "icon": "BookOpen",
+  "defaultOpen": true,
+  "pages": [
+    "basic-usage",
+    "advanced-usage",
+    "authentication",
+    "integration",
+    "customization",
+    "deployment"
+  ]
+}

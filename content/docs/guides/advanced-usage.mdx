@@ -1,0 +1,46 @@
+---
+title: Advanced Usage
+description: Leverage custom Shiki line highlights, Mermaid sequence diagrams, and custom MDX components.
+keywords: [advanced, mermaid, highlight, shiki, custom components]
+---
+
+Take your documentation further with highlighted code lines, embedded diagrams, and custom Server/Client component composition.
+
+## Highlighting lines and filenames
+
+Add `filename="..."`, `{lineNumbers}`, and `lineNumbers` in the fenced code block metadata:
+
+```javascript filename="lib/format.js" lineNumbers {3,5-7}
+export function formatPageTitle(title, section) {
+  if (!title) return 'Untitled';
+  const clean = title.trim();
+  if (!section) return clean;
+  return `${clean} · ${section}`;
+}
+```
+
+## Technical diagrams with Mermaid
+
+Any fenced block with language `mermaid` renders as a crisp, theme-aware diagram that adapts when toggling Light or Dark mode:
+
+```mermaid filename="Request & theme lifecycle"
+sequenceDiagram
+  actor User
+  participant Browser
+  participant Next as Next.js SSG
+  participant Index as search-index.json
+  User->>Browser: Visit /docs/guides/advanced-usage
+  Browser->>Next: Request pre-rendered HTML
+  Next-->>Browser: Article + Shiki CSS vars + TOC
+  User->>Browser: Press Ctrl+K
+  Browser->>Index: Lazy-fetch search index
+  Index-->>Browser: Ranked highlighted results
+```
+
+## Registering custom MDX components
+
+Open `components/mdx/MdxComponents.jsx` and add your React component to the object returned by `getMdxComponents()`. Every `.mdx` file can immediately render it without explicit imports.
+
+<Callout type="info" title="Keep Server Components lean">
+  Only mark components `'use client'` when they use state, effects, browser APIs, or Motion interactions. Static prose, tables, and Shiki blocks stay server-rendered.
+</Callout>

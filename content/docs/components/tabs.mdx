@@ -1,0 +1,44 @@
+---
+title: Tabs
+description: Keyboard-accessible tabbed panels with animated active underline transitions powered by Motion.
+keywords: [tabs, tablist, tabpanel, switch, keyboard, motion]
+---
+
+Tabs group related content — such as package manager commands or code languages — inside the same visual space.
+
+## Interactive preview
+
+<ComponentPreview
+  name="tabs"
+  title="Animated Tabs"
+  language="jsx"
+  code={`<Tabs items={['Overview', 'CLI Setup', 'Accessibility']}>
+  <Tab>Overview panel content.</Tab>
+  <Tab>CLI Setup instructions.</Tab>
+  <Tab>Keyboard arrow navigation notes.</Tab>
+</Tabs>`}
+/>
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `ArrowRight` | Activate next tab |
+| `ArrowLeft` | Activate previous tab |
+| `Home` | Jump to first tab |
+| `End` | Jump to last tab |
+
+## Accessibility
+
+- Uses `role="tablist"`, `role="tab"` with `aria-selected`, and `role="tabpanel"` linked via `aria-labelledby`.
+- Only the active tab stays in the default `Tab` order (`tabIndex={0}` vs `-1`).
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'items', type: 'string[]', required: true, description: 'Labels rendered along the tab strip.' },
+    { name: 'defaultIndex', type: 'number', default: '0', description: 'Zero-based index of the initially selected tab.' },
+    { name: 'children', type: 'ReactNode', description: 'Corresponding <Tab> panels matching the order of items.' },
+  ]}
+/>

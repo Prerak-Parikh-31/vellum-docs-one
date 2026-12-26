@@ -1,0 +1,45 @@
+---
+title: Prerequisites
+description: Verify your local environment, Node.js version, and recommended tooling before installing.
+keywords: [prerequisites, node, npm, requirements, browser]
+---
+
+Before running Vellum Docs locally, ensure your development machine meets the requirements below.
+
+## System requirements
+
+| Requirement | Minimum | Recommended |
+| --- | --- | --- |
+| Node.js | 18.18.0 | 20 LTS or 22/24 |
+| Package Manager | npm 9+ | npm 10+, pnpm 9+ |
+| Git | 2.30+ | Latest stable |
+| Editor | Any code editor | VS Code with MDX & ESLint extensions |
+
+## Verify installed versions
+
+Run the following command in your terminal to confirm Node.js and npm are available:
+
+```bash filename="terminal"
+node -v
+npm -v
+```
+
+Expected sample output:
+
+```text
+v24.1.0
+11.3.0
+```
+
+## Browser support
+
+The generated documentation site targets modern evergreen browsers:
+
+- Chrome / Chromium (last 2 versions)
+- Firefox (last 2 versions)
+- Safari (last 2 versions, desktop & iOS)
+- Edge (last 2 versions)
+
+<Callout type="warning" title="PowerShell on Windows">
+  If you develop on Windows PowerShell 5.1, use `;` instead of `&&` when chaining commands manually, or run npm scripts individually.
+</Callout>

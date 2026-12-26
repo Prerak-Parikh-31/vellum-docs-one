@@ -1,0 +1,67 @@
+---
+title: Installation
+description: Install dependencies, generate the search index, and launch your local development server.
+keywords: [install, setup, npm, pnpm, yarn, dependencies]
+---
+
+Choose your preferred package manager below to install dependencies and start the local preview server.
+
+<Steps>
+  <Step title="Install dependencies">
+    <Tabs items={['npm', 'pnpm', 'yarn']}>
+      <Tab>
+```bash
+npm install
+```
+      </Tab>
+      <Tab>
+```bash
+pnpm install
+```
+      </Tab>
+      <Tab>
+```bash
+yarn install
+```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Generate the search index">
+    This happens automatically before `dev` and `build`, or you can run it manually at any time:
+
+```bash
+npm run build:search
+```
+  </Step>
+
+  <Step title="Start the development server">
+```bash
+npm run dev
+```
+    Open `http://localhost:3000` in your browser to preview the landing page and documentation routes.
+  </Step>
+</Steps>
+
+## Core dependencies overview
+
+The project keeps dependencies focused and modern:
+
+```json filename="package.json" {3-9}
+{
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "lucide-react": "latest",
+    "next-themes": "latest",
+    "motion": "latest",
+    "shiki": "latest",
+    "mermaid": "latest",
+    "@mdx-js/mdx": "latest"
+  }
+}
+```
+
+<Callout type="info" title="No TypeScript toolchain needed">
+  All source files use `.js`, `.jsx`, and `.mjs`. Path aliases (`@/*`) are configured via `jsconfig.json`.
+</Callout>

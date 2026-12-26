@@ -1,0 +1,33 @@
+---
+title: Endpoints
+description: Reference table of illustrative REST endpoints on placeholder host api.example.com.
+keywords: [endpoints, routes, get, post, patch, delete, rest]
+---
+
+The table below lists sample endpoints representing a typical documentation content API.
+
+## Documents resource
+
+| Method | Path | Description | Auth Scope |
+| --- | --- | --- | --- |
+| `GET` | `/v1/documents` | List documents with optional section filter | `docs:read` |
+| `GET` | `/v1/documents/:id` | Retrieve a single document by ID | `docs:read` |
+| `POST` | `/v1/documents` | Create a new draft document | `docs:write` |
+| `PATCH` | `/v1/documents/:id` | Partially update title, body, or status | `docs:write` |
+| `DELETE` | `/v1/documents/:id` | Permanently delete a sample document | `docs:write` |
+
+## Query parameters for `GET /v1/documents`
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `section` | `string` | `null` | Filter by section slug (e.g., `guides`) |
+| `limit` | `number` | `20` | Maximum items returned per page (`1–100`) |
+| `cursor` | `string` | `null` | Opaque cursor returned from previous response |
+| `status` | `string` | `published` | One of `draft`, `published`, or `archived` |
+
+## Collections resource
+
+| Method | Path | Description | Auth Scope |
+| --- | --- | --- | --- |
+| `GET` | `/v1/collections` | List ordered navigation collections | `docs:read` |
+| `GET` | `/v1/collections/:slug` | Fetch collection metadata and ordered pages | `docs:read` |

@@ -1,0 +1,58 @@
+---
+title: Inputs
+description: Accessible form inputs with icons, real-time validation states, password visibility toggle, and clearable search.
+keywords: [input, form, email, password, search, validation, field]
+---
+
+Text inputs capture user data with clear labels, inline validation cues, and keyboard-friendly controls.
+
+## Interactive preview
+
+<ComponentPreview
+  name="inputs"
+  title="Form Input States"
+  language="jsx"
+  code={`export function EmailInput({ value, onChange, invalid }) {
+  return (
+    <div>
+      <label htmlFor="email" className="mb-1.5 block text-xs font-semibold">
+        Email address
+      </label>
+      <input
+        id="email"
+        type="email"
+        value={value}
+        onChange={onChange}
+        aria-invalid={invalid}
+        placeholder="you@example.com"
+        className="w-full rounded-lg border px-3 py-2 text-sm focus:ring-2"
+      />
+    </div>
+  );
+}`}
+/>
+
+## Validation states
+
+- **Default:** Subtle border matching `--border` with accent focus ring.
+- **Valid:** Clear positive feedback icon when email format matches expected syntax.
+- **Error:** Rose border plus `aria-invalid="true"` and concise recovery message underneath.
+
+## Accessibility
+
+- Associate every `<input>` with a visible `<label htmlFor="...">`.
+- Never rely on placeholder text alone as a field label.
+- Icon toggle buttons inside password or search fields must expose descriptive `aria-label` text.
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'id', type: 'string', required: true, description: 'Unique identifier linked to the field label.' },
+    { name: 'type', type: "'text' | 'email' | 'password' | 'search'", default: "'text'", description: 'Native HTML input type.' },
+    { name: 'value', type: 'string', required: true, description: 'Controlled input value.' },
+    { name: 'onChange', type: 'function', required: true, description: 'Change callback triggered on user input.' },
+    { name: 'aria-invalid', type: 'boolean', default: 'false', description: 'Marks the input invalid for assistive technologies.' },
+    { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents editing and dims field appearance.' },
+  ]}
+/>

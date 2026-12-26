@@ -1,0 +1,53 @@
+---
+title: Examples
+description: Practical patterns demonstrating CSS Modules, MDX authoring, and interactive documentation recipes.
+keywords: [examples, recipes, patterns, css modules, jsx, bash]
+---
+
+Explore ready-to-adapt examples demonstrating key building blocks in Vellum Docs.
+
+## Recipe 1: Custom CSS Module callout card
+
+```css filename="components/HighlightCard.module.css"
+.card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  background: var(--bg-subtle);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+```
+
+## Recipe 2: Adding a new documentation section
+
+Create a new directory `content/docs/sdk/`, add `_meta.json` and your first `.mdx` file, then add `'sdk'` to `sectionOrder` inside `lib/site-config.js`:
+
+```bash filename="terminal"
+mkdir -p content/docs/sdk
+npm run build:search
+```
+
+## Recipe 3: Inline Bash + JSON check
+
+```bash
+node scripts/build-search-index.mjs
+```
+
+```json filename="public/search-index.json (excerpt)"
+{
+  "count": 38,
+  "items": [
+    {
+      "id": "getting-started/introduction",
+      "href": "/docs/getting-started/introduction",
+      "title": "Introduction",
+      "section": "Getting Started"
+    }
+  ]
+}
+```

@@ -1,0 +1,37 @@
+{
+  "name": "vellum-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modern developer documentation website built with Next.js App Router, JavaScript ES6+, Tailwind CSS, MDX, Shiki, Mermaid, Motion, and next-themes.",
+  "scripts": {
+    "build:search": "node scripts/build-search-index.mjs",
+    "predev": "node scripts/build-search-index.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/build-search-index.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@mdx-js/mdx": "^3.1.1",
+    "github-slugger": "^2.0.0",
+    "gray-matter": "^4.0.3",
+    "lucide-react": "^1.96.0",
+    "mermaid": "^13.0.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "next-themes": "^0.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "shiki": "^4.8.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,49 @@
+---
+title: Error Handling
+description: Standard HTTP status codes, illustrative error response payloads, and retry guidance.
+keywords: [errors, status codes, 400, 401, 404, 429, 500, retry]
+---
+
+When an illustrative API request fails, it returns a standard HTTP status code and a structured JSON error envelope containing a traceable `requestId`.
+
+## Error payload format
+
+```json filename="error-response.json" lineNumbers
+{
+  "error": {
+    "code": "rate_limit_exceeded",
+    "message": "Simulated rate limit exceeded. Retry after 30 seconds.",
+    "status": 429,
+    "requestId": "req_sample_7f92a1"
+  }
+}
+```
+
+## Common HTTP status codes
+
+| Status | Error Code | Meaning | Recommended Action |
+| --- | --- | --- | --- |
+| `400` | `invalid_request` | Malformed JSON or missing required field | Inspect validation message and fix payload |
+| `401` | `unauthorized` | Missing or expired bearer token | Check `Authorization` header |
+| `403` | `forbidden` | Token lacks required scope | Request a token with the proper scope |
+| `404` | `not_found` | Document or collection ID does not exist | Verify ID or slug |
+| `429` | `rate_limit_exceeded` | Too many requests in the current window | Back off exponentially using `Retry-After` |
+| `500` | `internal_error` | Unexpected server-side fault | Retry briefly and include `requestId` in reports |
+
+## Retry helper example
+
+```javascript filename="retry-fetch.js"
+export async function fetchWithRetry(url, options = {}, retries = 2) {
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    const res = await fetch(url, options);
+    if (res.status !== 429 && res.status < 500) {
+      return res;
+    }
+    if (attempt < retries) {
+      const waitMs = 300 * 2 ** attempt;
+      await new Promise((resolve) => setTimeout(resolve, waitMs));
+    }
+  }
+  throw new Error('Request failed after retrying.');
+}
+```

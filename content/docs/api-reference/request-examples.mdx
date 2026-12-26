@@ -1,0 +1,55 @@
+---
+title: Request Examples
+description: Sample JavaScript fetch and Bash cURL requests for illustrative endpoints.
+keywords: [requests, fetch, curl, post, get, javascript, bash]
+---
+
+Use these illustrative examples as templates when connecting a real backend service.
+
+## List documents
+
+<Tabs items={['JavaScript (fetch)', 'cURL (Bash)']}>
+  <Tab>
+```javascript filename="list-documents.js"
+const response = await fetch(
+  'https://api.example.com/v1/documents?section=guides&limit=10',
+  {
+    headers: {
+      Authorization: 'Bearer example_key_placeholder',
+      Accept: 'application/json',
+    },
+  }
+);
+
+const data = await response.json();
+console.log(data);
+```
+  </Tab>
+  <Tab>
+```bash
+curl -X GET "https://api.example.com/v1/documents?section=guides&limit=10" \
+  -H "Authorization: Bearer example_key_placeholder" \
+  -H "Accept: application/json"
+```
+  </Tab>
+</Tabs>
+
+## Create a draft document
+
+```javascript filename="create-document.js" lineNumbers
+const payload = {
+  title: 'Deployment Checklist',
+  section: 'guides',
+  status: 'draft',
+  content: '## Before shipping\n\nVerify build and search index.',
+};
+
+const response = await fetch('https://api.example.com/v1/documents', {
+  method: 'POST',
+  headers: {
+    Authorization: 'Bearer example_key_placeholder',
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify(payload),
+});
+```

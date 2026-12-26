@@ -1,0 +1,65 @@
+---
+title: Basic Usage
+description: Write expressive MDX documentation using code blocks, callouts, tabs, steps, tables, and diagrams.
+keywords: [usage, mdx, callouts, code blocks, tabs, steps]
+---
+
+MDX lets you combine readable Markdown syntax with interactive React components directly inside your documentation pages.
+
+## Callouts
+
+Use callouts to emphasize prerequisites, tips, or potential gotchas:
+
+```jsx filename="example.mdx"
+<Callout type="tip" title="Helpful Tip">
+  Use clear, action-oriented headings so readers can scan the Table of Contents quickly.
+</Callout>
+```
+
+Rendered preview:
+
+<Callout type="tip" title="Helpful Tip">
+  Use clear, action-oriented headings so readers can scan the Table of Contents quickly.
+</Callout>
+
+<Callout type="warning" title="Caution">
+  Avoid nesting multiple callouts consecutively — concise separation keeps pages readable.
+</Callout>
+
+## Multi-language code blocks
+
+Shiki highlights JavaScript, JSX, CSS, HTML, JSON, Bash, YAML, and Markdown in both light and dark modes. Here is a sample HTML snippet:
+
+```html filename="index.html"
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sample Vellum Page</title>
+  </head>
+  <body>
+    <main id="main-content">
+      <h1>Hello Documentation</h1>
+    </main>
+  </body>
+</html>
+```
+
+## Tabs for alternatives
+
+```jsx filename="install-tabs.mdx"
+<Tabs items={['npm', 'pnpm']}>
+  <Tab>Run `npm install`</Tab>
+  <Tab>Run `pnpm install`</Tab>
+</Tabs>
+```
+
+## Tables
+
+Standard GitHub-flavored Markdown tables automatically gain horizontal scroll containers on smaller screens:
+
+| Feature | Keyboard Shortcut | Notes |
+| --- | --- | --- |
+| Open Global Search | `Ctrl+K` / `⌘K` | Works from any page |
+| Close Modal / Drawer | `Escape` | Restores background scrolling |
+| Navigate Search Results | `↑` / `↓` / `Enter` | Jumps directly to matching anchor |

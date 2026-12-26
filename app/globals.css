@@ -1,0 +1,389 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-code: #f6f8fa;
+  --bg-code-header: #f1f5f9;
+  --fg: #0f172a;
+  --fg-secondary: #334155;
+  --fg-muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-fg: #ffffff;
+  --header-height: 60px;
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-md: 0 8px 24px -6px rgb(15 23 42 / 0.08), 0 2px 6px -1px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 20px 50px -12px rgb(15 23 42 / 0.16);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #09090b;
+  --bg-subtle: #111114;
+  --bg-elevated: #141418;
+  --bg-code: #16181d;
+  --bg-code-header: #1d2027;
+  --fg: #f4f4f5;
+  --fg-secondary: #d4d4d8;
+  --fg-muted: #a1a1aa;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-soft: rgb(99 102 241 / 0.14);
+  --accent-fg: #09090b;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --shadow-md: 0 10px 30px -8px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 24px 60px -12px rgb(0 0 0 / 0.65);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 24px);
+  overflow-x: clip;
+  background-color: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Visible accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Subtle custom scrollbars for sidebars and code blocks */
+.subtle-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.subtle-scroll:hover {
+  scrollbar-color: var(--border-strong) transparent;
+}
+.subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 9999px;
+}
+.subtle-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+}
+
+/* Shiki dual-theme token colors */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent;
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+  background-color: transparent;
+}
+
+.shiki {
+  margin: 0;
+  padding: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.68;
+  overflow-x: auto;
+  background-color: transparent !important;
+}
+
+.shiki code {
+  display: grid;
+  min-width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.shiki .line {
+  display: inline-block;
+  padding: 0 1.125rem;
+  min-height: 1.68em;
+}
+
+.code-line-numbers .shiki .line {
+  padding-left: 0;
+  padding-right: 1.125rem;
+}
+
+.code-line-numbers .shiki .line::before {
+  content: attr(data-line);
+  display: inline-block;
+  width: 2.75rem;
+  margin-right: 1rem;
+  padding-right: 0.75rem;
+  text-align: right;
+  color: var(--fg-muted);
+  opacity: 0.55;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.shiki .line.line-highlighted {
+  background-color: rgb(79 70 229 / 0.09);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.dark .shiki .line.line-highlighted {
+  background-color: rgb(129 140 248 / 0.14);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Search highlight mark */
+mark.search-highlight {
+  background-color: rgb(79 70 229 / 0.16);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+.dark mark.search-highlight {
+  background-color: rgb(129 140 248 / 0.28);
+}
+
+/* Prose / MDX Typography */
+.docs-prose {
+  color: var(--fg-secondary);
+  font-size: 0.965rem;
+  line-height: 1.75;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.docs-prose > :first-child {
+  margin-top: 0;
+}
+
+.docs-prose h2 {
+  position: relative;
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.45rem;
+  font-weight: 680;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+  scroll-margin-top: calc(var(--header-height) + 28px);
+}
+
+.docs-prose h3 {
+  position: relative;
+  margin-top: 1.85rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  scroll-margin-top: calc(var(--header-height) + 28px);
+}
+
+.docs-prose h4 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: var(--fg);
+}
+
+.docs-prose p {
+  margin: 0.9rem 0;
+}
+
+.docs-prose ul,
+.docs-prose ol {
+  margin: 0.85rem 0;
+  padding-left: 1.5rem;
+}
+
+.docs-prose ul {
+  list-style-type: disc;
+}
+
+.docs-prose ol {
+  list-style-type: decimal;
+}
+
+.docs-prose li {
+  margin: 0.38rem 0;
+  padding-left: 0.25rem;
+}
+
+.docs-prose li::marker {
+  color: var(--fg-muted);
+}
+
+.docs-prose strong {
+  color: var(--fg);
+  font-weight: 620;
+}
+
+.docs-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgb(79 70 229 / 0.35);
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.docs-prose a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
+}
+
+.docs-prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1.1rem;
+  border-left: 3px solid var(--border-strong);
+  background: var(--bg-subtle);
+  border-radius: 0 8px 8px 0;
+  color: var(--fg-secondary);
+}
+
+.docs-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.83em;
+  font-weight: 500;
+  padding: 0.16em 0.4em;
+  border-radius: 6px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  word-break: break-word;
+}
+
+.docs-prose hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.docs-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+/* Heading anchor hover icon */
+.heading-anchor {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.45rem;
+  opacity: 0;
+  color: var(--fg-muted) !important;
+  text-decoration: none !important;
+  vertical-align: middle;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.docs-prose h2:hover .heading-anchor,
+.docs-prose h3:hover .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.heading-anchor:hover {
+  color: var(--accent) !important;
+}
+
+/* Landing subtle grid backdrop */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

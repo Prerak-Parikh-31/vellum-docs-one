@@ -1,0 +1,59 @@
+---
+title: Response Examples
+description: Illustrative JSON response payloads for single items, paginated collections, and mutations.
+keywords: [responses, json, schema, pagination, cursor]
+---
+
+All responses use UTF-8 JSON with consistent top-level envelopes.
+
+## Single document (`200 OK`)
+
+```json filename="document-response.json" lineNumbers {2-6}
+{
+  "id": "doc_01JEXAMPLE987",
+  "slug": "quick-start",
+  "title": "Quick Start",
+  "section": "getting-started",
+  "status": "published",
+  "readingTimeMinutes": 3,
+  "updatedAt": "2026-12-26T06:00:00Z"
+}
+```
+
+## Paginated list (`200 OK`)
+
+```json filename="documents-list.json"
+{
+  "data": [
+    {
+      "id": "doc_01JEXAMPLE001",
+      "slug": "introduction",
+      "title": "Introduction",
+      "section": "getting-started",
+      "status": "published"
+    },
+    {
+      "id": "doc_01JEXAMPLE002",
+      "slug": "overview",
+      "title": "Overview",
+      "section": "getting-started",
+      "status": "published"
+    }
+  ],
+  "pagination": {
+    "nextCursor": "cur_sample_abc123",
+    "hasMore": true,
+    "limit": 2
+  }
+}
+```
+
+## Created resource (`201 Created`)
+
+```json filename="create-response.json"
+{
+  "id": "doc_01JEXAMPLE999",
+  "status": "draft",
+  "createdAt": "2026-12-26T06:12:00Z"
+}
+```

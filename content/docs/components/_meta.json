@@ -1,0 +1,21 @@
+{
+  "title": "Components",
+  "description": "Interactive component previews with live variants, code snippets, accessibility notes, and props tables.",
+  "icon": "Layers",
+  "defaultOpen": true,
+  "pages": [
+    "buttons",
+    "inputs",
+    "cards",
+    "badges",
+    "modal",
+    "dropdown",
+    "tabs",
+    "accordion",
+    "navigation",
+    "tables",
+    "alerts",
+    "tooltips",
+    "toast-notifications"
+  ]
+}

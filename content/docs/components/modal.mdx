@@ -1,0 +1,49 @@
+---
+title: Modal
+description: Accessible animated dialog overlay supporting Escape dismissal, backdrop clicks, and confirmation actions.
+keywords: [modal, dialog, overlay, popup, escape, aria-modal]
+---
+
+Modals focus user attention on a critical confirmation or short workflow without navigating away from the current page.
+
+## Interactive preview
+
+<ComponentPreview
+  name="modal"
+  title="Accessible Dialog Modal"
+  language="jsx"
+  code={`<div role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div className="fixed inset-0 bg-black/50" onClick={onClose} />
+  <div className="relative z-10 w-full max-w-md rounded-2xl border bg-white p-6 dark:bg-zinc-900">
+    <h3 id="modal-title" className="text-base font-semibold">
+      Publish Documentation Draft
+    </h3>
+    <div className="mt-6 flex justify-end gap-2">
+      <button type="button" onClick={onClose}>Cancel</button>
+      <button type="button" onClick={onConfirm}>Confirm</button>
+    </div>
+  </div>
+</div>`}
+/>
+
+## Keyboard interactions
+
+- `Escape` closes the modal immediately.
+- Clicking outside on the backdrop dismisses the dialog.
+- Visible focus indicators guide `Tab` navigation across actions.
+
+## Accessibility
+
+- Set `role="dialog"`, `aria-modal="true"`, and `aria-labelledby` pointing to the modal heading ID.
+- Lock background scrolling while open when implementing full-page dialogs (as done in `SearchModal.jsx`).
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'open', type: 'boolean', required: true, description: 'Controls whether the modal dialog is mounted and visible.' },
+    { name: 'onClose', type: 'function', required: true, description: 'Callback triggered by Escape, backdrop click, or close button.' },
+    { name: 'title', type: 'string', required: true, description: 'Accessible dialog title referenced by aria-labelledby.' },
+    { name: 'children', type: 'ReactNode', description: 'Body content and action buttons rendered inside the dialog.' },
+  ]}
+/>

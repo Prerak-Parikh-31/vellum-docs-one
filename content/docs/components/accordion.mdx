@@ -1,0 +1,38 @@
+---
+title: Accordion
+description: Expandable and collapsible FAQ or disclosure panels with smooth Motion height animations.
+keywords: [accordion, collapse, expand, disclosure, faq]
+---
+
+Accordions reveal detailed content progressively so long documentation pages stay scannable.
+
+## Interactive preview
+
+<ComponentPreview
+  name="accordion"
+  title="Animated Accordion"
+  language="jsx"
+  code={`<button
+  type="button"
+  aria-expanded={isOpen}
+  onClick={() => setOpenId(isOpen ? null : item.id)}
+  className="flex w-full items-center justify-between px-4 py-3 text-left font-semibold"
+>
+  {item.title}
+  <ChevronDown className={isOpen ? 'rotate-180' : ''} />
+</button>`}
+/>
+
+## Accessibility
+
+- Header triggers must be real `<button>` elements exposing `aria-expanded`.
+- Smooth height animations automatically respect `prefers-reduced-motion` via `<MotionConfig reducedMotion="user">`.
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'items', type: 'Array<{ id, title, body }>', required: true, description: 'Ordered array of expandable accordion entries.' },
+    { name: 'defaultOpenId', type: 'string | null', default: 'null', description: 'Optional item ID expanded on initial render.' },
+  ]}
+/>

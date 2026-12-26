@@ -1,0 +1,52 @@
+---
+title: Cards
+description: Flexible surface containers with subtle elevation, hover motion, badges, and selectable states.
+keywords: [card, container, grid, surface, interactive, hover]
+---
+
+Cards group related information and actions into clean, scannable blocks. Click either card below to toggle the selected state.
+
+## Interactive preview
+
+<ComponentPreview
+  name="cards"
+  title="Selectable Feature Cards"
+  language="jsx"
+  code={`export function FeatureCard({ badge, title, metric, description, selected, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className="flex flex-col rounded-xl border p-5 text-left transition-all hover:-translate-y-0.5"
+    >
+      <span className="text-xs font-semibold text-indigo-600">{badge}</span>
+      <h4 className="mt-3 text-base font-semibold">{title}</h4>
+      <p className="text-2xl font-bold">{metric}</p>
+      <p className="mt-2 text-xs text-slate-500">{description}</p>
+    </button>
+  );
+}`}
+/>
+
+## Design guidelines
+
+- Maintain consistent internal padding (`p-4` to `p-6`) and subtle hairline borders.
+- Limit hover lift to `-2px` (`hover:-translate-y-0.5`) so grids remain calm and legible.
+- Use `<CardGrid cols={2}>` or `<CardGrid cols={3}>` directly inside MDX pages for navigation cards.
+
+## Accessibility
+
+- Interactive selectable cards should render as `<button aria-pressed={selected}>` rather than clickable `<div>` elements.
+- Ensure card links wrap a concise heading and description with clear hover/focus contrast.
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'title', type: 'string', required: true, description: 'Primary heading displayed inside the card.' },
+    { name: 'description', type: 'string', description: 'Supporting summary text below the heading.' },
+    { name: 'href', type: 'string', description: 'Optional destination URL for navigational DocCard items.' },
+    { name: 'cols', type: '2 | 3', default: '2', description: 'Grid column count on CardGrid wrappers.' },
+  ]}
+/>

@@ -1,0 +1,99 @@
+.wrapper {
+  position: relative;
+  margin: 1.25rem 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--bg-code);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  background-color: var(--bg-code-header);
+  border-bottom: 1px solid var(--border);
+  min-height: 40px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.filename {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.langBadge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  padding: 0.125rem 0.45rem;
+  border-radius: 5px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--fg-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.copyButton:hover {
+  background-color: var(--bg-subtle);
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+.copyButton:active {
+  transform: scale(0.97);
+}
+
+.copyButtonSuccess {
+  color: #059669;
+  border-color: rgb(5 150 105 / 0.35);
+  background-color: rgb(5 150 105 / 0.08);
+}
+
+:global(.dark) .copyButtonSuccess {
+  color: #34d399;
+  border-color: rgb(52 211 153 / 0.35);
+  background-color: rgb(52 211 153 / 0.12);
+}
+
+.floatingCopy {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+}
+
+.body {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

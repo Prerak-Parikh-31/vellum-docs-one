@@ -1,0 +1,25 @@
+---
+title: Frequently Asked Questions
+description: Answers to common questions about authoring, search, theming, and JavaScript architecture.
+keywords: [faq, questions, help, typescript, search, themes]
+---
+
+## Does this project use TypeScript?
+
+No. Every application file strictly uses **JavaScript ES6+** (`.js`, `.jsx`, and `.mjs`). Path aliases (`@/*`) are configured via `jsconfig.json`.
+
+## How does documentation search work?
+
+Before `dev` and `build`, `scripts/build-search-index.mjs` parses every `.mdx` file in `content/docs/`, extracts titles, descriptions, keywords, headings (matching exact slug IDs), and clean body text, and outputs `public/search-index.json`. Opening the search modal (`Ctrl+K` / `⌘K`) lazily fetches that JSON file and ranks matches client-side.
+
+## Are the API endpoints real?
+
+No. All endpoints in the API Reference section use the illustrative placeholder host `https://api.example.com/v1` and sample JSON payloads.
+
+## How do I reorder or hide a page?
+
+Update the `pages` array inside the section's `_meta.json` file to reorder pages. To remove a page from navigation and search, delete the `.mdx` file and rerun `npm run build:search`.
+
+## Does dark mode flash on initial load?
+
+No. `app/layout.jsx` adds `suppressHydrationWarning` on `<html>`, and `next-themes` applies the `.dark` class before paint while respecting Light, Dark, and System preferences.

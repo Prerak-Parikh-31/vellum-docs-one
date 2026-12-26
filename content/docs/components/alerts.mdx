@@ -1,0 +1,39 @@
+---
+title: Alerts
+description: Dismissible inline status alerts for informational updates, successes, warnings, and errors.
+keywords: [alert, banner, callout, status, dismissible, feedback]
+---
+
+Alerts communicate contextual feedback right inside a page workflow. Dismiss any alert below and click restore to test state handling.
+
+## Interactive preview
+
+<ComponentPreview
+  name="alerts"
+  title="Dismissible Alerts"
+  language="jsx"
+  code={`<div role="alert" className="flex items-start justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-50/70 p-3.5 text-sm">
+  <div>
+    <p className="font-semibold">Build succeeded</p>
+    <p className="text-xs opacity-85">All 38 static documentation routes compiled cleanly.</p>
+  </div>
+  <button type="button" onClick={onDismiss} aria-label="Dismiss alert">
+    <X className="h-3.5 w-3.5" />
+  </button>
+</div>`}
+/>
+
+## Accessibility
+
+- Use `role="alert"` for urgent warnings/errors or `role="note"` for static informational callouts.
+- Always label dismiss buttons with descriptive `aria-label` text.
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'type', type: "'info' | 'success' | 'warning' | 'danger'", default: "'info'", description: 'Visual tone and icon selection.' },
+    { name: 'title', type: 'string', description: 'Short bold headline summarizing the message.' },
+    { name: 'onDismiss', type: 'function', description: 'Optional callback enabling a close button.' },
+  ]}
+/>

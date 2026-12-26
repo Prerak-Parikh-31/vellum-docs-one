@@ -1,0 +1,47 @@
+---
+title: Tooltips
+description: Lightweight contextual tooltips supporting top, bottom, left, and right placements on hover or keyboard focus.
+keywords: [tooltip, hint, hover, focus, placement, popover]
+---
+
+Tooltips reveal brief supplemental hints such as keyboard shortcuts without crowding buttons or toolbars.
+
+## Interactive preview
+
+<ComponentPreview
+  name="tooltips"
+  title="Tooltip Placements"
+  language="jsx"
+  code={`<div className="relative inline-flex">
+  <button
+    type="button"
+    onMouseEnter={() => setShow(true)}
+    onMouseLeave={() => setShow(false)}
+    onFocus={() => setShow(true)}
+    onBlur={() => setShow(false)}
+    aria-describedby="sample-tooltip"
+  >
+    Hover or focus me
+  </button>
+  {show && (
+    <div id="sample-tooltip" role="tooltip" className="absolute bottom-full mb-2 rounded-lg bg-zinc-900 px-2.5 py-1.5 text-xs text-white">
+      Shortcut: Ctrl+K
+    </div>
+  )}
+</div>`}
+/>
+
+## Accessibility
+
+- Trigger tooltips on both pointer hover **and** keyboard focus (`onFocus` / `onBlur`).
+- Connect the trigger and tooltip with `aria-describedby`.
+- Never hide essential instructions or interactive links solely inside a tooltip.
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'content', type: 'string', required: true, description: 'Concise tooltip hint text.' },
+    { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", description: 'Position relative to the trigger element.' },
+  ]}
+/>

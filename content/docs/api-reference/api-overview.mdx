@@ -1,0 +1,61 @@
+---
+title: API Overview
+description: Illustrative REST API reference demonstrating documentation structure using placeholder host api.example.com.
+badge: Sample
+keywords: [api, rest, overview, endpoints, json, example]
+---
+
+<Callout type="warning" title="Placeholder API Specification">
+  The endpoints, keys, and schemas in this section are **fictional examples** using `https://api.example.com/v1`. They do not correspond to a live backend service.
+</Callout>
+
+## Base URL
+
+```text
+https://api.example.com/v1
+```
+
+## Design conventions
+
+- **Protocol:** HTTPS only (TLS 1.2+)
+- **Format:** JSON requests and responses (`Content-Type: application/json`)
+- **Authentication:** Bearer API key via `Authorization` header
+- **Timestamps:** ISO-8601 UTC strings (e.g., `2026-12-26T06:00:00Z`)
+- **Pagination:** Cursor-based using `limit` and `cursor` query parameters
+
+## API lifecycle
+
+```mermaid filename="Illustrative API request lifecycle"
+flowchart LR
+  Req["Client Request"] --> Auth["Auth Check"]
+  Auth -->|"Valid"| Rate["Rate Limit Check"]
+  Auth -->|"Invalid"| E401["401 Unauthorized"]
+  Rate -->|"Within limit"| Handler["Resource Handler"]
+  Rate -->|"Exceeded"| E429["429 Rate Limited"]
+  Handler --> Res["JSON Response + Request ID"]
+```
+
+## Quick links
+
+<CardGrid cols={2}>
+  <DocCard
+    title="Authentication"
+    description="Header format and token rotation guidelines for sample requests."
+    href="/docs/api-reference/authentication"
+  />
+  <DocCard
+    title="Endpoints"
+    description="Explore illustrative CRUD routes for documents and collections."
+    href="/docs/api-reference/endpoints"
+  />
+  <DocCard
+    title="Request Examples"
+    description="Copyable fetch and cURL request examples."
+    href="/docs/api-reference/request-examples"
+  />
+  <DocCard
+    title="Error Handling"
+    description="Standard HTTP status codes and structured JSON error envelopes."
+    href="/docs/api-reference/error-handling"
+  />
+</CardGrid>

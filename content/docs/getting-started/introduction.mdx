@@ -1,0 +1,62 @@
+---
+title: Introduction
+description: Welcome to Vellum Docs — a sample modern developer documentation website built with Next.js App Router, pure JavaScript ES6+, MDX, Tailwind CSS, Shiki, and Mermaid.
+badge: Sample
+keywords: [intro, welcome, vellum, nextjs, mdx, javascript]
+---
+
+Welcome to **Vellum Docs**. This site serves as a complete, working developer documentation starter kit and interactive UI reference.
+
+<Callout type="info" title="Sample Documentation Notice">
+  Where real product details are not supplied, this site uses **Vellum** as an illustrative example product. All API endpoints (such as `https://api.example.com/v1`), tokens, and metrics are placeholder examples created for demonstration purposes only.
+</Callout>
+
+## What makes Vellum Docs special?
+
+Every page is written as a standalone **MDX** file and statically rendered using **Next.js App Router** Server Components in pure **JavaScript ES6+** — no TypeScript required.
+
+<CardGrid cols={2}>
+  <DocCard
+    title="Quick Start"
+    description="Go from clone to a running documentation site with search and themes in under five minutes."
+    href="/docs/getting-started/quick-start"
+  />
+  <DocCard
+    title="Interactive Components"
+    description="Explore 13 live UI component demos with Preview/Code tabs, variants, and props tables."
+    href="/docs/components/buttons"
+  />
+  <DocCard
+    title="API Reference (Sample)"
+    description="Inspect illustrative REST endpoints, auth headers, request/response shapes, and error codes."
+    href="/docs/api-reference/api-overview"
+  />
+  <DocCard
+    title="Customization Guide"
+    description="Tailor colors, typography, sidebar structure, and Shiki themes without modifying layouts."
+    href="/docs/guides/customization"
+  />
+</CardGrid>
+
+## Core architecture
+
+The layout uses a responsive three-column grid on desktop: a collapsible left navigation sidebar, a focused reading column with Shiki highlighting and live component previews, and a sticky scroll-spy table of contents on the right.
+
+![Three-column documentation architecture diagram showing sidebar, MDX article area, and scroll-spy TOC](/images/architecture-overview.svg)
+
+## Key capabilities
+
+| Capability | Technology | Description |
+| --- | --- | --- |
+| Framework | Next.js App Router | Server Components, static generation, and dynamic metadata |
+| Language | JavaScript ES6+ | Strictly `.js` and `.jsx` source files throughout |
+| Styling | Tailwind CSS + CSS Modules | Semantic CSS custom properties for light and dark modes |
+| Content | MDX + gray-matter | Independent `.mdx` files with YAML frontmatter |
+| Highlighting | Shiki | Dual light/dark themes, filenames, line numbers, highlights |
+| Search | Build-time MDX index | Instant modal (`Ctrl+K` / `⌘K`) with match highlighting |
+| Diagrams | Mermaid | Theme-aware flowcharts, sequence, and architecture diagrams |
+| Motion | Motion for React | Smooth transitions respecting `prefers-reduced-motion` |
+
+## Next steps
+
+Read the [Overview](/docs/getting-started/overview) to understand how content discovery and search indexing fit together, or jump straight to [Installation](/docs/getting-started/installation).

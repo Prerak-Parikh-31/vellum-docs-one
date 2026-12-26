@@ -1,0 +1,41 @@
+---
+title: Toast Notifications
+description: Non-blocking animated notification queue supporting success, info, warning, and error messages.
+keywords: [toast, notification, snackbar, queue, aria-live, auto-dismiss]
+---
+
+Toast notifications confirm asynchronous actions briefly without interrupting the user’s reading flow.
+
+## Interactive preview
+
+<ComponentPreview
+  name="toast-notifications"
+  title="Live Toast Queue"
+  language="jsx"
+  code={`const [toasts, setToasts] = useState([]);
+
+function pushToast(title, body) {
+  const id = Date.now();
+  setToasts((prev) => [...prev.slice(-2), { id, title, body }]);
+  window.setTimeout(() => {
+    setToasts((prev) => prev.filter((item) => item.id !== id));
+  }, 3500);
+}`}
+/>
+
+## Best practices
+
+- Cap simultaneous visible toasts (for example, 3 maximum) to avoid covering content.
+- Auto-dismiss routine confirmations after 3–5 seconds, while offering a manual close button.
+- Provide an `aria-live="polite"` region so screen readers announce new toasts unobtrusively.
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'variant', type: "'success' | 'info' | 'warning' | 'error'", default: "'info'", description: 'Tone and icon displayed on the toast.' },
+    { name: 'title', type: 'string', required: true, description: 'Primary notification headline.' },
+    { name: 'body', type: 'string', description: 'Optional supporting detail text.' },
+    { name: 'durationMs', type: 'number', default: '3500', description: 'Auto-dismiss timeout in milliseconds.' },
+  ]}
+/>

@@ -1,0 +1,48 @@
+---
+title: Tables
+description: Responsive data tables with live text filtering, sortable columns, status badges, and horizontal scroll.
+keywords: [table, data table, sort, filter, responsive]
+---
+
+Tables present structured API parameters, props, and component matrices cleanly across desktop and mobile viewports.
+
+## Interactive preview
+
+<ComponentPreview
+  name="tables"
+  title="Sortable & Filterable Data Table"
+  language="jsx"
+  code={`<div className="overflow-hidden rounded-xl border">
+  <div className="overflow-x-auto">
+    <table className="w-full min-w-[440px] border-collapse text-left text-xs">
+      <thead>
+        <tr>
+          <th className="px-4 py-2.5">Component</th>
+          <th className="px-4 py-2.5">Category</th>
+          <th className="px-4 py-2.5">Status</th>
+        </tr>
+      </thead>
+      <tbody>{/* Filtered and sorted rows */}</tbody>
+    </table>
+  </div>
+</div>`}
+/>
+
+## Mobile behavior
+
+Wrapping `<table>` in an `overflow-x-auto` container with a sensible `min-w-[...]` prevents column squashing and eliminates page-level horizontal overflow on phones.
+
+## Accessibility
+
+- Use semantic `<thead>`, `<tbody>`, `<th>`, and `<td>` elements.
+- Sortable column headers must render a `<button>` inside `<th>` rather than attaching click handlers directly to table cells.
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'rows', type: 'object[]', required: true, description: 'Array of structured data records to render.' },
+    { name: 'filter', type: 'string', default: "''", description: 'Live search query matched against visible columns.' },
+    { name: 'sortDirection', type: "'asc' | 'desc'", default: "'asc'", description: 'Active sorting order.' },
+  ]}
+/>

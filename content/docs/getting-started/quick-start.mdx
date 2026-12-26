@@ -1,0 +1,54 @@
+---
+title: Quick Start
+description: Create your first MDX documentation page, wire it into navigation, and verify search indexing.
+keywords: [quick start, first page, tutorial, mdx, frontmatter]
+---
+
+Follow this walkthrough to add a brand-new documentation page and confirm it renders in the sidebar, table of contents, pagination, and global search.
+
+## 1. Create an MDX file
+
+Add a new file inside any section folder under `content/docs/`. For example, create `content/docs/guides/my-first-guide.mdx`:
+
+```markdown filename="content/docs/guides/my-first-guide.mdx" lineNumbers
+---
+title: My First Guide
+description: Learn how to publish a new page in seconds.
+keywords: [guide, starter, example]
+---
+
+## Overview
+
+Hello from **Vellum Docs**!
+
+<Callout type="tip" title="Instant TOC">
+  Every H2 and H3 heading automatically appears in the right-hand Table of Contents.
+</Callout>
+```
+
+## 2. Optional: control sidebar order
+
+Edit `content/docs/guides/_meta.json` to place the new page exactly where you want it:
+
+```json filename="content/docs/guides/_meta.json" {8}
+{
+  "title": "Guides",
+  "pages": [
+    "basic-usage",
+    "advanced-usage",
+    "authentication",
+    "integration",
+    "my-first-guide",
+    "customization",
+    "deployment"
+  ]
+}
+```
+
+## 3. Refresh search and verify
+
+Rebuild the search index (or restart `npm run dev`), then press `Ctrl+K` (or `⌘K` on macOS) and search for `"My First Guide"`.
+
+## Supported HTML & Markdown in MDX
+
+You can seamlessly mix Markdown tables, lists, links, images, and code fences with React components like `<Callout>`, `<Tabs>`, `<Steps>`, `<PropsTable>`, `<CardGrid>`, and `<ComponentPreview>`.

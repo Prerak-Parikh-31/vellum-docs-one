@@ -1,0 +1,52 @@
+---
+title: Overview
+description: Understand the architecture, content pipeline, and rendering model behind Vellum Docs.
+keywords: [architecture, overview, mermaid, pipeline, ssg]
+---
+
+Vellum Docs separates **content authoring** from **presentation**. Adding a new documentation page never requires modifying React layout files or routing tables.
+
+## Rendering pipeline
+
+The following Mermaid diagram illustrates how `.mdx` files become statically generated pages and searchable JSON metadata:
+
+```mermaid filename="Documentation build pipeline"
+flowchart LR
+  A["content/docs/**/*.mdx"] --> B["scripts/build-search-index.mjs"]
+  A --> C["lib/docs.js (gray-matter + slugger)"]
+  B --> D["public/search-index.json"]
+  C --> E["generateStaticParams()"]
+  E --> F["lib/mdx.jsx (@mdx-js/mdx)"]
+  F --> G["Shiki Dual-Theme HTML"]
+  F --> H["Interactive Client Previews"]
+  D --> I["SearchModal (Ctrl+K)"]
+```
+
+## File-based navigation
+
+Each folder inside `content/docs/` represents a top-level collapsible category in the sidebar:
+
+1. Read optional metadata (`title`, `description`, `icon`, `defaultOpen`, and `pages` order) from `_meta.json`.
+2. Scan all `.mdx` files inside the directory and parse frontmatter with `gray-matter`.
+3. Sort files according to `_meta.json`'s `pages` array, falling back to frontmatter `order` and alphabetical title.
+4. Build previous/next pagination links automatically from the flattened page sequence.
+
+## Why dual-theme Shiki?
+
+Rather than swapping code markup in JavaScript when toggling Light or Dark mode, Shiki renders CSS variables for both `github-light` and `github-dark-dimmed` at build time:
+
+```css filename="app/globals.css" {2,6}
+.shiki, .shiki span {
+  color: var(--shiki-light);
+  background-color: transparent;
+}
+.dark .shiki, .dark .shiki span {
+  color: var(--shiki-dark);
+}
+```
+
+This guarantees **zero theme flashing** and **zero layout shift** when users change themes.
+
+<Callout type="tip" title="Re-indexing during development">
+  The `predev` and `prebuild` npm scripts automatically regenerate `public/search-index.json`. If you edit MDX files while `next dev` is running, execute `npm run build:search` to refresh search results immediately.
+</Callout>

@@ -1,0 +1,52 @@
+---
+title: Configuration
+description: Configure site branding, navigation links, search suggestions, canonical URLs, and themes.
+keywords: [config, site-config, env, canonical, seo, next.config]
+---
+
+Centralized site settings live in `lib/site-config.js`, making rebranding simple without hunting through layout components.
+
+## Site configuration file
+
+```javascript filename="lib/site-config.js" lineNumbers {2-7}
+export const siteConfig = {
+  name: 'Vellum Docs',
+  productName: 'Vellum',
+  version: 'v1.0.0-sample',
+  description: 'A modern developer documentation starter kit.',
+  url: process.env.NEXT_PUBLIC_SITE_URL || '',
+  githubUrl: 'https://github.com/example/vellum-docs',
+  defaultDocPath: '/docs/getting-started/introduction',
+  sectionOrder: [
+    'getting-started',
+    'guides',
+    'components',
+    'api-reference',
+    'resources',
+  ],
+};
+```
+
+## Environment variables
+
+Create a `.env.local` file in the project root when deploying to enable canonical URLs and accurate sitemap entries:
+
+```bash filename=".env.local"
+# Optional: set to your production domain for canonical URLs and sitemap.xml
+NEXT_PUBLIC_SITE_URL=https://docs.example.com
+```
+
+<Callout type="warning" title="Keep secrets server-side">
+  Variables prefixed with `NEXT_PUBLIC_` are bundled into client-side JavaScript. Never store API secrets or private tokens in `NEXT_PUBLIC_` variables.
+</Callout>
+
+## Configuration reference
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Header title, footer heading, and `<title>` template suffix |
+| `url` | `string` | Canonical base URL for SEO metadata, `sitemap.xml`, and `robots.txt` |
+| `githubUrl` | `string` | External repository link shown in header and footer |
+| `defaultDocPath` | `string` | Redirect target when visiting `/docs` directly |
+| `sectionOrder` | `string[]` | Display order of top-level directories under `content/docs/` |
+| `searchSuggestions` | `object[]` | Quick links displayed inside the search modal before typing |

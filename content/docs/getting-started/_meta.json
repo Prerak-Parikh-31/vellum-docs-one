@@ -1,0 +1,15 @@
+{
+  "title": "Getting Started",
+  "description": "Introduction, overview, prerequisites, installation, quick start, configuration, and project structure.",
+  "icon": "Rocket",
+  "defaultOpen": true,
+  "pages": [
+    "introduction",
+    "overview",
+    "prerequisites",
+    "installation",
+    "quick-start",
+    "configuration",
+    "project-structure"
+  ]
+}

@@ -1,0 +1,48 @@
+---
+title: Badges
+description: Compact status pills, version labels, dot indicators, and removable tag chips.
+keywords: [badge, pill, tag, chip, status, indicator]
+---
+
+Badges communicate concise metadata such as release status, category labels, or removable filter tags.
+
+## Interactive preview
+
+<ComponentPreview
+  name="badges"
+  title="Status & Removable Badges"
+  language="jsx"
+  code={`export function StatusBadge({ label = 'Operational', dot = true }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+      {dot && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />}
+      {label}
+    </span>
+  );
+}`}
+/>
+
+## Recommended semantic colors
+
+| Tone | Example Labels | Light / Dark Contrast |
+| --- | --- | --- |
+| Neutral | Draft, v1.0, Docs | Slate subtle surface |
+| Indigo | Beta, New, Sample | Accent soft background |
+| Emerald | Stable, Operational | Accessible dark/light emerald |
+| Amber | Deprecated, Warning | Accessible dark/light amber |
+| Rose | Breaking, Error | Accessible dark/light rose |
+
+## Accessibility
+
+- Never convey status solely through color — include descriptive label text.
+- Removable chips must expose clear `aria-label="Remove <tag>"` on the dismiss button.
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'tone', type: "'neutral' | 'accent' | 'success' | 'warning' | 'danger'", default: "'neutral'", description: 'Semantic color style for the badge.' },
+    { name: 'dot', type: 'boolean', default: 'false', description: 'Displays a leading circular status indicator.' },
+    { name: 'onRemove', type: 'function', description: 'Renders a dismiss button when provided.' },
+  ]}
+/>

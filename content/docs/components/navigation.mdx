@@ -1,0 +1,43 @@
+---
+title: Navigation
+description: Responsive segmented navigation bars with shared-element Motion active indicator pills.
+keywords: [navigation, navbar, links, active, breadcrumb, menu]
+---
+
+Navigation controls orient readers inside multi-page apps and highlight the currently active route clearly.
+
+## Interactive preview
+
+<ComponentPreview
+  name="navigation"
+  title="Segmented Navigation Bar"
+  language="jsx"
+  code={`<nav aria-label="Sample navigation" className="flex gap-1 rounded-xl border p-1.5">
+  {links.map((label) => (
+    <button
+      key={label}
+      type="button"
+      aria-current={active === label ? 'page' : undefined}
+      onClick={() => setActive(label)}
+      className="relative rounded-lg px-3 py-1.5 text-xs font-semibold"
+    >
+      {label}
+    </button>
+  ))}
+</nav>`}
+/>
+
+## Accessibility
+
+- Wrap navigation groups in semantic `<nav aria-label="...">` landmarks.
+- Mark the current destination with `aria-current="page"`.
+- Ensure mobile viewports collapse wide link lists into an accessible drawer.
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'links', type: 'Array<{ label, href }>', required: true, description: 'Navigation link definitions.' },
+    { name: 'activeHref', type: 'string', description: 'Currently active route path.' },
+  ]}
+/>

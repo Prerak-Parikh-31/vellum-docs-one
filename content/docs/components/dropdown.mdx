@@ -1,0 +1,51 @@
+---
+title: Dropdown
+description: Animated menu dropdown with outside-click dismissal, Escape key handling, and destructive action styling.
+keywords: [dropdown, menu, popover, actions, aria-haspopup]
+---
+
+Dropdowns disclose contextual action lists cleanly without cluttering toolbars or cards.
+
+## Interactive preview
+
+<ComponentPreview
+  name="dropdown"
+  title="Action Menu Dropdown"
+  language="jsx"
+  code={`<div className="relative">
+  <button
+    type="button"
+    aria-haspopup="menu"
+    aria-expanded={open}
+    onClick={() => setOpen((prev) => !prev)}
+  >
+    Actions
+  </button>
+  {open && (
+    <div role="menu" className="absolute mt-2 w-56 rounded-xl border p-1.5 shadow-lg">
+      <button type="button" role="menuitem">Profile settings</button>
+      <button type="button" role="menuitem">Duplicate page</button>
+    </div>
+  )}
+</div>`}
+/>
+
+## Behavior notes
+
+- Closes automatically when selecting an action, clicking outside the container, or pressing `Escape`.
+- Separates destructive actions visually with a subtle top border and rose text color.
+
+## Accessibility
+
+- Trigger includes `aria-haspopup="menu"` and dynamic `aria-expanded`.
+- Menu container declares `role="menu"` and items use `role="menuitem"`.
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'trigger', type: 'ReactNode', required: true, description: 'Element that toggles the dropdown menu.' },
+    { name: 'items', type: 'Array<{ label, onSelect, danger? }>', required: true, description: 'List of actionable menu entries.' },
+    { name: 'align', type: "'left' | 'center' | 'right'", default: "'center'", description: 'Horizontal alignment relative to the trigger.' },
+  ]}
+/>

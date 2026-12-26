@@ -1,0 +1,64 @@
+---
+title: Project Structure
+description: Explore the clean folder layout separating App Router pages, reusable components, MDX content, and scripts.
+keywords: [structure, folders, files, architecture, organization]
+---
+
+The project follows standard Next.js App Router conventions with strict `.js` and `.jsx` files.
+
+## Directory layout
+
+```text filename="Project tree"
+vellum-docs/
+├── app/
+│   ├── docs/
+│   │   ├── [...slug]/page.jsx    # Dynamic SSG doc renderer
+│   │   ├── layout.jsx            # Three-column docs shell
+│   │   └── page.jsx              # Redirects to Introduction
+│   ├── globals.css               # Tailwind v4 + theme tokens + prose styles
+│   ├── layout.jsx                # Root layout, fonts, ThemeProvider
+│   ├── not-found.jsx             # Custom 404 page
+│   ├── page.jsx                  # Documentation landing page
+│   ├── robots.js                 # Dynamic robots.txt
+│   └── sitemap.js                # Dynamic sitemap.xml
+├── components/
+│   ├── demos/                    # 13 interactive UI component demos
+│   ├── mdx/                      # CodeBlock, Mermaid, Callout, Tabs, Steps, PropsTable
+│   ├── BackToTop.jsx
+│   ├── Breadcrumb.jsx
+│   ├── CodeBlock.module.css      # CSS Module for code blocks
+│   ├── DocsLayout.module.css     # CSS Module for 3-column grid
+│   ├── DocsShell.jsx
+│   ├── Footer.jsx
+│   ├── Header.jsx
+│   ├── Logo.jsx
+│   ├── PageTransition.jsx
+│   ├── Pagination.jsx
+│   ├── SearchModal.jsx
+│   ├── Sidebar.jsx
+│   ├── TableOfContents.jsx
+│   └── ThemeProvider.jsx
+├── content/
+│   └── docs/
+│       ├── getting-started/      # 7 MDX pages + _meta.json
+│       ├── guides/               # 6 MDX pages + _meta.json
+│       ├── components/           # 13 MDX pages + _meta.json
+│       ├── api-reference/        # 6 MDX pages + _meta.json
+│       └── resources/            # 6 MDX pages + _meta.json
+├── lib/
+│   ├── docs.js                   # Filesystem nav, TOC extraction, prev/next
+│   ├── mdx.jsx                   # Server-side MDX compiler
+│   ├── shiki.js                  # Dual-theme Shiki highlighter
+│   └── site-config.js            # Branding, URLs, section ordering
+├── public/
+│   ├── images/                   # SVG illustrations
+│   └── search-index.json         # Auto-generated search index
+└── scripts/
+    └── build-search-index.mjs    # Build-time MDX search indexer
+```
+
+## Editing responsibilities
+
+- **Adding documentation?** Work only in `content/docs/`.
+- **Tweaking brand colors or typography?** Edit CSS custom properties in `app/globals.css`.
+- **Adding a new interactive component preview?** Export the demo from `components/demos/DemoRegistry.jsx`.

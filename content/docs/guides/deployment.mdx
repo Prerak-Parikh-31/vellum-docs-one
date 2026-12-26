@@ -1,0 +1,55 @@
+---
+title: Deployment
+description: Build for production and deploy Vellum Docs via GitHub and Vercel or any Node.js hosting platform.
+keywords: [deployment, vercel, github, production, build, hosting]
+---
+
+Vellum Docs compiles every documentation route into optimized static HTML alongside lightweight client hydration bundles.
+
+<Callout type="info" title="Approval before publishing">
+  Test locally with `npm run build && npm run start` first. Do not publish publicly or enable paid hosting tiers without explicit approval.
+</Callout>
+
+## Production verification build
+
+Run linting, search indexing, and the Next.js production build locally:
+
+```bash filename="terminal"
+npm run lint
+npm run build
+npm run start
+```
+
+## Deploying to Vercel via GitHub
+
+<Steps>
+  <Step title="Push repository to GitHub">
+    Create a new GitHub repository and push your local project:
+
+```bash
+git init
+git add .
+git commit -m "Initial Vellum Docs site"
+git remote add origin https://github.com/<your-username>/vellum-docs.git
+git push -u origin main
+```
+  </Step>
+
+  <Step title="Import project into Vercel">
+    Open your Vercel dashboard, select **Add New → Project**, and import your GitHub repository. Vercel automatically detects Next.js.
+  </Step>
+
+  <Step title="Configure optional environment variables">
+    Set `NEXT_PUBLIC_SITE_URL` to your deployed domain (for example `https://docs.example.com`) so canonical URLs, `sitemap.xml`, and `robots.txt` emit absolute links.
+  </Step>
+
+  <Step title="Trigger deployment">
+    Vercel runs `prebuild` (search indexer) followed by `next build` automatically on every push to `main`.
+  </Step>
+</Steps>
+
+## Hosting checklist
+
+- Confirm `public/search-index.json` is freshly generated during build.
+- Verify `/sitemap.xml` and `/robots.txt` return valid responses.
+- Test Light, Dark, and System themes on both desktop and mobile viewports.

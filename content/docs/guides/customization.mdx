@@ -1,0 +1,53 @@
+---
+title: Customization
+description: Customize colors, typography, sidebar layout, syntax highlighting themes, and brand identity.
+keywords: [customization, theming, tailwind, css, fonts, branding]
+---
+
+All visual tokens are defined once in `app/globals.css` using CSS custom properties mapped into Tailwind CSS v4.
+
+## Changing brand accent colors
+
+Update `--accent`, `--accent-hover`, and `--accent-soft` for both `:root` (light mode) and `.dark` (dark mode):
+
+```css filename="app/globals.css" {2-4,8-10}
+:root {
+  --accent: #0ea5e9;
+  --accent-hover: #0284c7;
+  --accent-soft: #e0f2fe;
+}
+
+.dark {
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-soft: rgb(56 189 248 / 0.14);
+}
+```
+
+## Updating typography
+
+Fonts are self-hosted via `next/font/google` in `app/layout.jsx`. Swap `Inter` or `JetBrains_Mono` with any Google Font import to update the entire site with zero layout shift:
+
+```jsx filename="app/layout.jsx"
+import { Plus_Jakarta_Sans, Fira_Code } from 'next/font/google';
+
+const inter = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = Fira_Code({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
+```
+
+## Changing Shiki themes
+
+Edit `themes` inside `lib/shiki.js` to switch to any bundled Shiki theme pair (for example `vitesse-light` / `vitesse-dark` or `min-light` / `one-dark-pro`).
+
+<Callout type="tip" title="Verify contrast ratios">
+  After adjusting accent or background colors, verify text contrast meets WCAG AA (`>= 4.5:1` for body copy and `>= 3:1` for large text and UI controls) in both light and dark modes.
+</Callout>

@@ -1,0 +1,14 @@
+{
+  "title": "Resources",
+  "description": "Examples, FAQ, troubleshooting, changelog, contributing guidelines, and license.",
+  "icon": "Library",
+  "defaultOpen": true,
+  "pages": [
+    "examples",
+    "faq",
+    "troubleshooting",
+    "changelog",
+    "contributing",
+    "license"
+  ]
+}

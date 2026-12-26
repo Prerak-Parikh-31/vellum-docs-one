@@ -1,0 +1,1334 @@
+{
+  "generatedAt": "2026-12-26T10:30:03.862Z",
+  "count": 38,
+  "items": [
+    {
+      "id": "api-reference/api-overview",
+      "href": "/docs/api-reference/api-overview",
+      "title": "API Overview",
+      "description": "Illustrative REST API reference demonstrating documentation structure using placeholder host api.example.com.",
+      "section": "API Reference",
+      "sectionSlug": "api-reference",
+      "keywords": [
+        "api",
+        "rest",
+        "overview",
+        "endpoints",
+        "json",
+        "example"
+      ],
+      "headings": [
+        {
+          "id": "base-url",
+          "text": "Base URL",
+          "level": 2
+        },
+        {
+          "id": "design-conventions",
+          "text": "Design conventions",
+          "level": 2
+        },
+        {
+          "id": "api-lifecycle",
+          "text": "API lifecycle",
+          "level": 2
+        },
+        {
+          "id": "quick-links",
+          "text": "Quick links",
+          "level": 2
+        }
+      ],
+      "content": "The endpoints, keys, and schemas in this section are fictional examples using https://api.example.com/v1 . They do not correspond to a live backend service. Base URL https://api.example.com/v1 Design conventions - Protocol: HTTPS only (TLS 1.2+) - Format: JSON requests and responses ( Content-Type: application/json ) - Authentication: Bearer API key via Authorization header - Timestamps: ISO-8601 UTC strings (e.g., 2026-12-26T06:00:00Z ) - Pagination: Cursor-based using limit and cursor query parameters API lifecycle Quick links"
+    },
+    {
+      "id": "api-reference/authentication",
+      "href": "/docs/api-reference/authentication",
+      "title": "Authentication",
+      "description": "Example bearer-token authentication header format and security guidance for the sample API.",
+      "section": "API Reference",
+      "sectionSlug": "api-reference",
+      "keywords": [
+        "api auth",
+        "bearer token",
+        "header",
+        401,
+        "security"
+      ],
+      "headings": [
+        {
+          "id": "header-format",
+          "text": "Header format",
+          "level": 2
+        },
+        {
+          "id": "testing-with-curl-illustrative",
+          "text": "Testing with cURL (illustrative)",
+          "level": 2
+        },
+        {
+          "id": "token-scopes-illustrative",
+          "text": "Token scopes (illustrative)",
+          "level": 2
+        }
+      ],
+      "content": "All illustrative API requests authenticate using a placeholder bearer token passed inside the Authorization HTTP header. Header format Authorization: Bearer Accept: application/json Testing with cURL (illustrative) curl -X GET \"https://api.example.com/v1/documents\" \\ -H \"Authorization: Bearer example key placeholder\" \\ -H \"Accept: application/json\" Always replace actual keys with obvious placeholders like example key placeholder or process.env.EXAMPLE API KEY . Token scopes (illustrative) Scope Permissions Recommended Usage --- --- --- docs:read Read published sample documents and collections Static builds & preview clients docs:write Create or update draft documents CMS / authoring pipelines admin:keys Rotate workspace API keys Restricted backend automation only"
+    },
+    {
+      "id": "api-reference/endpoints",
+      "href": "/docs/api-reference/endpoints",
+      "title": "Endpoints",
+      "description": "Reference table of illustrative REST endpoints on placeholder host api.example.com.",
+      "section": "API Reference",
+      "sectionSlug": "api-reference",
+      "keywords": [
+        "endpoints",
+        "routes",
+        "get",
+        "post",
+        "patch",
+        "delete",
+        "rest"
+      ],
+      "headings": [
+        {
+          "id": "documents-resource",
+          "text": "Documents resource",
+          "level": 2
+        },
+        {
+          "id": "query-parameters-for-get-v1documents",
+          "text": "Query parameters for GET /v1/documents",
+          "level": 2
+        },
+        {
+          "id": "collections-resource",
+          "text": "Collections resource",
+          "level": 2
+        }
+      ],
+      "content": "The table below lists sample endpoints representing a typical documentation content API. Documents resource Method Path Description Auth Scope --- --- --- --- GET /v1/documents List documents with optional section filter docs:read GET /v1/documents/:id Retrieve a single document by ID docs:read POST /v1/documents Create a new draft document docs:write PATCH /v1/documents/:id Partially update title, body, or status docs:write DELETE /v1/documents/:id Permanently delete a sample document docs:write Query parameters for GET /v1/documents Parameter Type Default Description --- --- --- --- section string null Filter by section slug (e.g., guides ) limit number 20 Maximum items returned per page ( 1–100 ) cursor string null Opaque cursor returned from previous response status string published One of draft , published , or archived Collections resource Method Path Description Auth Scope --- --- --- --- GET /v1/collections List ordered navigation collections docs:read GET /v1/collections/:slug Fetch collection metadata and ordered pages docs:read"
+    },
+    {
+      "id": "api-reference/error-handling",
+      "href": "/docs/api-reference/error-handling",
+      "title": "Error Handling",
+      "description": "Standard HTTP status codes, illustrative error response payloads, and retry guidance.",
+      "section": "API Reference",
+      "sectionSlug": "api-reference",
+      "keywords": [
+        "errors",
+        "status codes",
+        400,
+        401,
+        404,
+        429,
+        500,
+        "retry"
+      ],
+      "headings": [
+        {
+          "id": "error-payload-format",
+          "text": "Error payload format",
+          "level": 2
+        },
+        {
+          "id": "common-http-status-codes",
+          "text": "Common HTTP status codes",
+          "level": 2
+        },
+        {
+          "id": "retry-helper-example",
+          "text": "Retry helper example",
+          "level": 2
+        }
+      ],
+      "content": "When an illustrative API request fails, it returns a standard HTTP status code and a structured JSON error envelope containing a traceable requestId . Error payload format { \"error\": { \"code\": \"rate limit exceeded\", \"message\": \"Simulated rate limit exceeded. Retry after 30 seconds.\", \"status\": 429, \"requestId\": \"req sample 7f92a1\" } } Common HTTP status codes Status Error Code Meaning Recommended Action --- --- --- --- 400 invalid request Malformed JSON or missing required field Inspect validation message and fix payload 401 unauthorized Missing or expired bearer token Check Authorization header 403 forbidden Token lacks required scope Request a token with the proper scope 404 not found Document or collection ID does not exist Verify ID or slug 429 rate limit exceeded Too many requests in the current window Back off exponentially using Retry-After 500 internal error Unexpected server-side fault Retry briefly and include requestId in reports Retry helper example export async function fetchWithRetry(url, options = {}, retries = 2) { for (let attempt = 0; attempt <= retries; attempt += 1) { const res = await fetch(url, options); if (res.status !== 429 && res.status < 500) { return res; } if (atte"
+    },
+    {
+      "id": "api-reference/request-examples",
+      "href": "/docs/api-reference/request-examples",
+      "title": "Request Examples",
+      "description": "Sample JavaScript fetch and Bash cURL requests for illustrative endpoints.",
+      "section": "API Reference",
+      "sectionSlug": "api-reference",
+      "keywords": [
+        "requests",
+        "fetch",
+        "curl",
+        "post",
+        "get",
+        "javascript",
+        "bash"
+      ],
+      "headings": [
+        {
+          "id": "list-documents",
+          "text": "List documents",
+          "level": 2
+        },
+        {
+          "id": "create-a-draft-document",
+          "text": "Create a draft document",
+          "level": 2
+        }
+      ],
+      "content": "Use these illustrative examples as templates when connecting a real backend service. List documents const response = await fetch( 'https://api.example.com/v1/documents?section=guides&limit=10', { headers: { Authorization: 'Bearer example key placeholder', Accept: 'application/json', }, } ); const data = await response.json(); conso curl -X GET \"https://api.example.com/v1/documents?section=guides&limit=10\" \\ -H \"Authorization: Bearer example key placeholder\" \\ -H \"Accept: application/json\" Create a draft document const payload = { title: 'Deployment Checklist', section: 'guides', status: 'draft', content: '## Before shipping\\n\\nVerify build and search index.', }; const response = await fetch('https://api.example.com/v1/documents', { method: 'POST', headers"
+    },
+    {
+      "id": "api-reference/response-examples",
+      "href": "/docs/api-reference/response-examples",
+      "title": "Response Examples",
+      "description": "Illustrative JSON response payloads for single items, paginated collections, and mutations.",
+      "section": "API Reference",
+      "sectionSlug": "api-reference",
+      "keywords": [
+        "responses",
+        "json",
+        "schema",
+        "pagination",
+        "cursor"
+      ],
+      "headings": [
+        {
+          "id": "single-document-200-ok",
+          "text": "Single document (200 OK)",
+          "level": 2
+        },
+        {
+          "id": "paginated-list-200-ok",
+          "text": "Paginated list (200 OK)",
+          "level": 2
+        },
+        {
+          "id": "created-resource-201-created",
+          "text": "Created resource (201 Created)",
+          "level": 2
+        }
+      ],
+      "content": "All responses use UTF-8 JSON with consistent top-level envelopes. Single document ( 200 OK ) { \"id\": \"doc 01JEXAMPLE987\", \"slug\": \"quick-start\", \"title\": \"Quick Start\", \"section\": \"getting-started\", \"status\": \"published\", \"readingTimeMinutes\": 3, \"updatedAt\": \"2026-12-26T06:00:00Z\" } Paginated list ( 200 OK ) { \"data\": [ { \"id\": \"doc 01JEXAMPLE001\", \"slug\": \"introduction\", \"title\": \"Introduction\", \"section\": \"getting-started\", \"status\": \"published\" }, { \"id\": \"doc 01JEXAMPLE002\", \"slug\": \"overview\", \"tit Created resource ( 201 Created ) { \"id\": \"doc 01JEXAMPLE999\", \"status\": \"draft\", \"createdAt\": \"2026-12-26T06:12:00Z\" }"
+    },
+    {
+      "id": "components/accordion",
+      "href": "/docs/components/accordion",
+      "title": "Accordion",
+      "description": "Expandable and collapsible FAQ or disclosure panels with smooth Motion height animations.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "accordion",
+        "collapse",
+        "expand",
+        "disclosure",
+        "faq"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Accordions reveal detailed content progressively so long documentation pages stay scannable. Interactive preview } / Accessibility - Header triggers must be real elements exposing aria-expanded . - Smooth height animations automatically respect prefers-reduced-motion via . Props reference"
+    },
+    {
+      "id": "components/alerts",
+      "href": "/docs/components/alerts",
+      "title": "Alerts",
+      "description": "Dismissible inline status alerts for informational updates, successes, warnings, and errors.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "alert",
+        "banner",
+        "callout",
+        "status",
+        "dismissible",
+        "feedback"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Alerts communicate contextual feedback right inside a page workflow. Dismiss any alert below and click restore to test state handling. Interactive preview } / Accessibility - Use role=\"alert\" for urgent warnings/errors or role=\"note\" for static informational callouts. - Always label dismiss buttons with descriptive aria-label text. Props reference"
+    },
+    {
+      "id": "components/badges",
+      "href": "/docs/components/badges",
+      "title": "Badges",
+      "description": "Compact status pills, version labels, dot indicators, and removable tag chips.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "badge",
+        "pill",
+        "tag",
+        "chip",
+        "status",
+        "indicator"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "recommended-semantic-colors",
+          "text": "Recommended semantic colors",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Badges communicate concise metadata such as release status, category labels, or removable filter tags. Interactive preview } {label} ); } } / Recommended semantic colors Tone Example Labels Light / Dark Contrast --- --- --- Neutral Draft, v1.0, Docs Slate subtle surface Indigo Beta, New, Sample Accent soft background Emerald Stable, Operational Accessible dark/light emerald Amber Deprecated, Warning Accessible dark/light amber Rose Breaking, Error Accessible dark/light rose Accessibility - Never convey status solely through color — include descriptive label text. - Removable chips must expose clear aria-label=\"Remove \" on the dismiss button. Props reference"
+    },
+    {
+      "id": "components/buttons",
+      "href": "/docs/components/buttons",
+      "title": "Buttons",
+      "description": "Interactive trigger buttons supporting variants, sizes, loading indicators, and disabled states.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "button",
+        "cta",
+        "variants",
+        "sizes",
+        "loading",
+        "disabled",
+        "interactive"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "installation",
+          "text": "Installation",
+          "level": 2
+        },
+        {
+          "id": "variants-and-usage",
+          "text": "Variants and usage",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Buttons trigger actions or navigation events. Use the controls below to test every variant, size, loading spinner, and disabled state live. Interactive preview : } {loading ? 'Saving…' : 'Create Project'} ); } } / Installation No extra package is required beyond lucide-react for optional icons. Copy the button classes directly into a reusable components/ui/Button.jsx component. Variants and usage Variant Purpose --- --- primary Main call-to-action on a screen (limit to one per view) secondary Secondary or complementary action outline Neutral bordered action on light or dark surfaces ghost Low-emphasis action inside toolbars and headers danger Irreversible or destructive actions such as deletion Accessibility - Always render real elements (never clickable tags). - Provide an aria-label when rendering an icon-only button. - Ensure focus rings remain clearly visible via :focus-visible . Props reference"
+    },
+    {
+      "id": "components/cards",
+      "href": "/docs/components/cards",
+      "title": "Cards",
+      "description": "Flexible surface containers with subtle elevation, hover motion, badges, and selectable states.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "card",
+        "container",
+        "grid",
+        "surface",
+        "interactive",
+        "hover"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "design-guidelines",
+          "text": "Design guidelines",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Cards group related information and actions into clean, scannable blocks. Click either card below to toggle the selected state. Interactive preview Design guidelines - Maintain consistent internal padding ( p-4 to p-6 ) and subtle hairline borders. - Limit hover lift to -2px ( hover:-translate-y-0.5 ) so grids remain calm and legible. - Use or directly inside MDX pages for navigation cards. Accessibility - Interactive selectable cards should render as rather than clickable elements. - Ensure card links wrap a concise heading and description with clear hover/focus contrast. Props reference"
+    },
+    {
+      "id": "components/dropdown",
+      "href": "/docs/components/dropdown",
+      "title": "Dropdown",
+      "description": "Animated menu dropdown with outside-click dismissal, Escape key handling, and destructive action styling.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "dropdown",
+        "menu",
+        "popover",
+        "actions",
+        "aria-haspopup"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "behavior-notes",
+          "text": "Behavior notes",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Dropdowns disclose contextual action lists cleanly without cluttering toolbars or cards. Interactive preview Behavior notes - Closes automatically when selecting an action, clicking outside the container, or pressing Escape . - Separates destructive actions visually with a subtle top border and rose text color. Accessibility - Trigger includes aria-haspopup=\"menu\" and dynamic aria-expanded . - Menu container declares role=\"menu\" and items use role=\"menuitem\" . Props reference"
+    },
+    {
+      "id": "components/inputs",
+      "href": "/docs/components/inputs",
+      "title": "Inputs",
+      "description": "Accessible form inputs with icons, real-time validation states, password visibility toggle, and clearable search.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "input",
+        "form",
+        "email",
+        "password",
+        "search",
+        "validation",
+        "field"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "validation-states",
+          "text": "Validation states",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Text inputs capture user data with clear labels, inline validation cues, and keyboard-friendly controls. Interactive preview ); } } / Validation states - Default: Subtle border matching --border with accent focus ring. - Valid: Clear positive feedback icon when email format matches expected syntax. - Error: Rose border plus aria-invalid=\"true\" and concise recovery message underneath. Accessibility - Associate every with a visible . - Never rely on placeholder text alone as a field label. - Icon toggle buttons inside password or search fields must expose descriptive aria-label text. Props reference"
+    },
+    {
+      "id": "components/modal",
+      "href": "/docs/components/modal",
+      "title": "Modal",
+      "description": "Accessible animated dialog overlay supporting Escape dismissal, backdrop clicks, and confirmation actions.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "modal",
+        "dialog",
+        "overlay",
+        "popup",
+        "escape",
+        "aria-modal"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "keyboard-interactions",
+          "text": "Keyboard interactions",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Modals focus user attention on a critical confirmation or short workflow without navigating away from the current page. Interactive preview Publish Documentation Draft Cancel Confirm } / Keyboard interactions - Escape closes the modal immediately. - Clicking outside on the backdrop dismisses the dialog. - Visible focus indicators guide Tab navigation across actions. Accessibility - Set role=\"dialog\" , aria-modal=\"true\" , and aria-labelledby pointing to the modal heading ID. - Lock background scrolling while open when implementing full-page dialogs (as done in SearchModal.jsx ). Props reference"
+    },
+    {
+      "id": "components/navigation",
+      "href": "/docs/components/navigation",
+      "title": "Navigation",
+      "description": "Responsive segmented navigation bars with shared-element Motion active indicator pills.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "navigation",
+        "navbar",
+        "links",
+        "active",
+        "breadcrumb",
+        "menu"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Navigation controls orient readers inside multi-page apps and highlight the currently active route clearly. Interactive preview Accessibility - Wrap navigation groups in semantic landmarks. - Mark the current destination with aria-current=\"page\" . - Ensure mobile viewports collapse wide link lists into an accessible drawer. Props reference"
+    },
+    {
+      "id": "components/tables",
+      "href": "/docs/components/tables",
+      "title": "Tables",
+      "description": "Responsive data tables with live text filtering, sortable columns, status badges, and horizontal scroll.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "table",
+        "data table",
+        "sort",
+        "filter",
+        "responsive"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "mobile-behavior",
+          "text": "Mobile behavior",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Tables present structured API parameters, props, and component matrices cleanly across desktop and mobile viewports. Interactive preview Mobile behavior Wrapping in an overflow-x-auto container with a sensible min-w-[...] prevents column squashing and eliminates page-level horizontal overflow on phones. Accessibility - Use semantic , , , and elements. - Sortable column headers must render a inside rather than attaching click handlers directly to table cells. Props reference"
+    },
+    {
+      "id": "components/tabs",
+      "href": "/docs/components/tabs",
+      "title": "Tabs",
+      "description": "Keyboard-accessible tabbed panels with animated active underline transitions powered by Motion.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "tabs",
+        "tablist",
+        "tabpanel",
+        "switch",
+        "keyboard",
+        "motion"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "keyboard-navigation",
+          "text": "Keyboard navigation",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Tabs group related content — such as package manager commands or code languages — inside the same visual space. Interactive preview Keyboard navigation Key Action --- --- ArrowRight Activate next tab ArrowLeft Activate previous tab Home Jump to first tab End Jump to last tab Accessibility - Uses role=\"tablist\" , role=\"tab\" with aria-selected , and role=\"tabpanel\" linked via aria-labelledby . - Only the active tab stays in the default Tab order ( tabIndex={0} vs -1 ). Props reference"
+    },
+    {
+      "id": "components/toast-notifications",
+      "href": "/docs/components/toast-notifications",
+      "title": "Toast Notifications",
+      "description": "Non-blocking animated notification queue supporting success, info, warning, and error messages.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "toast",
+        "notification",
+        "snackbar",
+        "queue",
+        "aria-live",
+        "auto-dismiss"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "best-practices",
+          "text": "Best practices",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Toast notifications confirm asynchronous actions briefly without interrupting the user’s reading flow. Interactive preview Best practices - Cap simultaneous visible toasts (for example, 3 maximum) to avoid covering content. - Auto-dismiss routine confirmations after 3–5 seconds, while offering a manual close button. - Provide an aria-live=\"polite\" region so screen readers announce new toasts unobtrusively. Props reference"
+    },
+    {
+      "id": "components/tooltips",
+      "href": "/docs/components/tooltips",
+      "title": "Tooltips",
+      "description": "Lightweight contextual tooltips supporting top, bottom, left, and right placements on hover or keyboard focus.",
+      "section": "Components",
+      "sectionSlug": "components",
+      "keywords": [
+        "tooltip",
+        "hint",
+        "hover",
+        "focus",
+        "placement",
+        "popover"
+      ],
+      "headings": [
+        {
+          "id": "interactive-preview",
+          "text": "Interactive preview",
+          "level": 2
+        },
+        {
+          "id": "accessibility",
+          "text": "Accessibility",
+          "level": 2
+        },
+        {
+          "id": "props-reference",
+          "text": "Props reference",
+          "level": 2
+        }
+      ],
+      "content": "Tooltips reveal brief supplemental hints such as keyboard shortcuts without crowding buttons or toolbars. Interactive preview Accessibility - Trigger tooltips on both pointer hover and keyboard focus ( onFocus / onBlur ). - Connect the trigger and tooltip with aria-describedby . - Never hide essential instructions or interactive links solely inside a tooltip. Props reference"
+    },
+    {
+      "id": "getting-started/configuration",
+      "href": "/docs/getting-started/configuration",
+      "title": "Configuration",
+      "description": "Configure site branding, navigation links, search suggestions, canonical URLs, and themes.",
+      "section": "Getting Started",
+      "sectionSlug": "getting-started",
+      "keywords": [
+        "config",
+        "site-config",
+        "env",
+        "canonical",
+        "seo",
+        "next.config"
+      ],
+      "headings": [
+        {
+          "id": "site-configuration-file",
+          "text": "Site configuration file",
+          "level": 2
+        },
+        {
+          "id": "environment-variables",
+          "text": "Environment variables",
+          "level": 2
+        },
+        {
+          "id": "configuration-reference",
+          "text": "Configuration reference",
+          "level": 2
+        }
+      ],
+      "content": "Centralized site settings live in lib/site-config.js , making rebranding simple without hunting through layout components. Site configuration file export const siteConfig = { name: 'Vellum Docs', productName: 'Vellum', version: 'v1.0.0-sample', description: 'A modern developer documentation starter kit.', url: process.env.NEXT PUBLIC SITE URL '', githubUrl: 'https://github.com/example/vell Environment variables Create a .env.local file in the project root when deploying to enable canonical URLs and accurate sitemap entries: # Optional: set to your production domain for canonical URLs and sitemap.xml NEXT PUBLIC SITE URL=https://docs.example.com Variables prefixed with NEXT PUBLIC are bundled into client-side JavaScript. Never store API secrets or private tokens in NEXT PUBLIC variables. Configuration reference Key Type Description --- --- --- name string Header title, footer heading, and template suffix url string Canonical base URL for SEO metadata, sitemap.xml , and robots.txt githubUrl string External repository link shown in header and footer defaultDocPath string Redirect target when visiting /docs directly sectionOrder string[] Display order of top-level directories under content/docs/ searchSuggestions object[] Quick links displayed inside the search modal before typing"
+    },
+    {
+      "id": "getting-started/installation",
+      "href": "/docs/getting-started/installation",
+      "title": "Installation",
+      "description": "Install dependencies, generate the search index, and launch your local development server.",
+      "section": "Getting Started",
+      "sectionSlug": "getting-started",
+      "keywords": [
+        "install",
+        "setup",
+        "npm",
+        "pnpm",
+        "yarn",
+        "dependencies"
+      ],
+      "headings": [
+        {
+          "id": "core-dependencies-overview",
+          "text": "Core dependencies overview",
+          "level": 2
+        }
+      ],
+      "content": "Choose your preferred package manager below to install dependencies and start the local preview server. npm install pnpm install yarn install This happens automatically before dev and build , or you can run it manually at any time: npm run build:search npm run dev Open http://localhost:3000 in your browser to preview the landing page and documentation routes. Core dependencies overview The project keeps dependencies focused and modern: { \"dependencies\": { \"next\": \"latest\", \"react\": \"latest\", \"lucide-react\": \"latest\", \"next-themes\": \"latest\", \"motion\": \"latest\", \"shiki\": \"latest\", \"mermaid\": \"latest\", \"@mdx-js/mdx\": \"latest\" } } All source files use .js , .jsx , and .mjs . Path aliases ( @/ ) are configured via jsconfig.json ."
+    },
+    {
+      "id": "getting-started/introduction",
+      "href": "/docs/getting-started/introduction",
+      "title": "Introduction",
+      "description": "Welcome to Vellum Docs — a sample modern developer documentation website built with Next.js App Router, pure JavaScript ES6+, MDX, Tailwind CSS, Shiki, and Mermaid.",
+      "section": "Getting Started",
+      "sectionSlug": "getting-started",
+      "keywords": [
+        "intro",
+        "welcome",
+        "vellum",
+        "nextjs",
+        "mdx",
+        "javascript"
+      ],
+      "headings": [
+        {
+          "id": "what-makes-vellum-docs-special",
+          "text": "What makes Vellum Docs special?",
+          "level": 2
+        },
+        {
+          "id": "core-architecture",
+          "text": "Core architecture",
+          "level": 2
+        },
+        {
+          "id": "key-capabilities",
+          "text": "Key capabilities",
+          "level": 2
+        },
+        {
+          "id": "next-steps",
+          "text": "Next steps",
+          "level": 2
+        }
+      ],
+      "content": "Welcome to Vellum Docs . This site serves as a complete, working developer documentation starter kit and interactive UI reference. Where real product details are not supplied, this site uses Vellum as an illustrative example product. All API endpoints (such as https://api.example.com/v1 ), tokens, and metrics are placeholder examples created for demonstration purposes only. What makes Vellum Docs special? Every page is written as a standalone MDX file and statically rendered using Next.js App Router Server Components in pure JavaScript ES6+ — no TypeScript required. Core architecture The layout uses a responsive three-column grid on desktop: a collapsible left navigation sidebar, a focused reading column with Shiki highlighting and live component previews, and a sticky scroll-spy table of contents on the right. Key capabilities Capability Technology Description --- --- --- Framework Next.js App Router Server Components, static generation, and dynamic metadata Language JavaScript ES6+ Strictly .js and .jsx source files throughout Styling Tailwind CSS + CSS Modules Semantic CSS custom properties for light and dark modes Content MDX + gray-matter Independent .mdx files with YAML frontmatter Highlighting Shiki Dual light/dark themes, filenames, line numbers, highlights Search Build-time MDX index Instant modal ( Ctrl+K / ⌘K ) with match highlighting Diagrams Mermaid Theme-aware flowcharts, sequence, and architecture diagrams Motion Motion for React Smooth transitions respecting prefers-reduced-motion Next steps Read the Overview to understand how content discovery and search indexing fit together, or jump straight to Installation."
+    },
+    {
+      "id": "getting-started/overview",
+      "href": "/docs/getting-started/overview",
+      "title": "Overview",
+      "description": "Understand the architecture, content pipeline, and rendering model behind Vellum Docs.",
+      "section": "Getting Started",
+      "sectionSlug": "getting-started",
+      "keywords": [
+        "architecture",
+        "overview",
+        "mermaid",
+        "pipeline",
+        "ssg"
+      ],
+      "headings": [
+        {
+          "id": "rendering-pipeline",
+          "text": "Rendering pipeline",
+          "level": 2
+        },
+        {
+          "id": "file-based-navigation",
+          "text": "File-based navigation",
+          "level": 2
+        },
+        {
+          "id": "why-dual-theme-shiki",
+          "text": "Why dual-theme Shiki?",
+          "level": 2
+        }
+      ],
+      "content": "Vellum Docs separates content authoring from presentation . Adding a new documentation page never requires modifying React layout files or routing tables. Rendering pipeline The following Mermaid diagram illustrates how .mdx files become statically generated pages and searchable JSON metadata: File-based navigation Each folder inside content/docs/ represents a top-level collapsible category in the sidebar: 1. Read optional metadata ( title , description , icon , defaultOpen , and pages order) from meta.json . 2. Scan all .mdx files inside the directory and parse frontmatter with gray-matter . 3. Sort files according to meta.json 's pages array, falling back to frontmatter order and alphabetical title. 4. Build previous/next pagination links automatically from the flattened page sequence. Why dual-theme Shiki? Rather than swapping code markup in JavaScript when toggling Light or Dark mode, Shiki renders CSS variables for both github-light and github-dark-dimmed at build time: .shiki, .shiki span { color: var(--shiki-light); background-color: transparent; } .dark .shiki, .dark .shiki span { color: var(--shiki-dark); } This guarantees zero theme flashing and zero layout shift when users change themes. The predev and prebuild npm scripts automatically regenerate public/search-index.json . If you edit MDX files while next dev is running, execute npm run build:search to refresh search results immediately."
+    },
+    {
+      "id": "getting-started/prerequisites",
+      "href": "/docs/getting-started/prerequisites",
+      "title": "Prerequisites",
+      "description": "Verify your local environment, Node.js version, and recommended tooling before installing.",
+      "section": "Getting Started",
+      "sectionSlug": "getting-started",
+      "keywords": [
+        "prerequisites",
+        "node",
+        "npm",
+        "requirements",
+        "browser"
+      ],
+      "headings": [
+        {
+          "id": "system-requirements",
+          "text": "System requirements",
+          "level": 2
+        },
+        {
+          "id": "verify-installed-versions",
+          "text": "Verify installed versions",
+          "level": 2
+        },
+        {
+          "id": "browser-support",
+          "text": "Browser support",
+          "level": 2
+        }
+      ],
+      "content": "Before running Vellum Docs locally, ensure your development machine meets the requirements below. System requirements Requirement Minimum Recommended --- --- --- Node.js 18.18.0 20 LTS or 22/24 Package Manager npm 9+ npm 10+, pnpm 9+ Git 2.30+ Latest stable Editor Any code editor VS Code with MDX & ESLint extensions Verify installed versions Run the following command in your terminal to confirm Node.js and npm are available: node -v npm -v Expected sample output: v24.1.0 11.3.0 Browser support The generated documentation site targets modern evergreen browsers: - Chrome / Chromium (last 2 versions) - Firefox (last 2 versions) - Safari (last 2 versions, desktop & iOS) - Edge (last 2 versions) If you develop on Windows PowerShell 5.1, use ; instead of && when chaining commands manually, or run npm scripts individually."
+    },
+    {
+      "id": "getting-started/project-structure",
+      "href": "/docs/getting-started/project-structure",
+      "title": "Project Structure",
+      "description": "Explore the clean folder layout separating App Router pages, reusable components, MDX content, and scripts.",
+      "section": "Getting Started",
+      "sectionSlug": "getting-started",
+      "keywords": [
+        "structure",
+        "folders",
+        "files",
+        "architecture",
+        "organization"
+      ],
+      "headings": [
+        {
+          "id": "directory-layout",
+          "text": "Directory layout",
+          "level": 2
+        },
+        {
+          "id": "editing-responsibilities",
+          "text": "Editing responsibilities",
+          "level": 2
+        }
+      ],
+      "content": "The project follows standard Next.js App Router conventions with strict .js and .jsx files. Directory layout vellum-docs/ ├── app/ │ ├── docs/ │ │ ├── [...slug]/page.jsx # Dynamic SSG doc renderer │ │ ├── layout.jsx # Three-column docs shell │ │ └── page.jsx # Redirects to Introduction │ ├── globals.css # Tailw Editing responsibilities - Adding documentation? Work only in content/docs/ . - Tweaking brand colors or typography? Edit CSS custom properties in app/globals.css . - Adding a new interactive component preview? Export the demo from components/demos/DemoRegistry.jsx ."
+    },
+    {
+      "id": "getting-started/quick-start",
+      "href": "/docs/getting-started/quick-start",
+      "title": "Quick Start",
+      "description": "Create your first MDX documentation page, wire it into navigation, and verify search indexing.",
+      "section": "Getting Started",
+      "sectionSlug": "getting-started",
+      "keywords": [
+        "quick start",
+        "first page",
+        "tutorial",
+        "mdx",
+        "frontmatter"
+      ],
+      "headings": [
+        {
+          "id": "1-create-an-mdx-file",
+          "text": "1. Create an MDX file",
+          "level": 2
+        },
+        {
+          "id": "2-optional-control-sidebar-order",
+          "text": "2. Optional: control sidebar order",
+          "level": 2
+        },
+        {
+          "id": "3-refresh-search-and-verify",
+          "text": "3. Refresh search and verify",
+          "level": 2
+        },
+        {
+          "id": "supported-html--markdown-in-mdx",
+          "text": "Supported HTML & Markdown in MDX",
+          "level": 2
+        }
+      ],
+      "content": "Follow this walkthrough to add a brand-new documentation page and confirm it renders in the sidebar, table of contents, pagination, and global search. 1. Create an MDX file Add a new file inside any section folder under content/docs/ . For example, create content/docs/guides/my-first-guide.mdx : --- title: My First Guide description: Learn how to publish a new page in seconds. keywords: [guide, starter, example] --- Overview Hello from Vellum Docs ! Every H2 and H3 heading automatically appears in th 2. Optional: control sidebar order Edit content/docs/guides/ meta.json to place the new page exactly where you want it: { \"title\": \"Guides\", \"pages\": [ \"basic-usage\", \"advanced-usage\", \"authentication\", \"integration\", \"my-first-guide\", \"customization\", \"deployment\" ] } 3. Refresh search and verify Rebuild the search index (or restart npm run dev ), then press Ctrl+K (or ⌘K on macOS) and search for \"My First Guide\" . Supported HTML & Markdown in MDX You can seamlessly mix Markdown tables, lists, links, images, and code fences with React components like , , , , , and ."
+    },
+    {
+      "id": "guides/advanced-usage",
+      "href": "/docs/guides/advanced-usage",
+      "title": "Advanced Usage",
+      "description": "Leverage custom Shiki line highlights, Mermaid sequence diagrams, and custom MDX components.",
+      "section": "Guides",
+      "sectionSlug": "guides",
+      "keywords": [
+        "advanced",
+        "mermaid",
+        "highlight",
+        "shiki",
+        "custom components"
+      ],
+      "headings": [
+        {
+          "id": "highlighting-lines-and-filenames",
+          "text": "Highlighting lines and filenames",
+          "level": 2
+        },
+        {
+          "id": "technical-diagrams-with-mermaid",
+          "text": "Technical diagrams with Mermaid",
+          "level": 2
+        },
+        {
+          "id": "registering-custom-mdx-components",
+          "text": "Registering custom MDX components",
+          "level": 2
+        }
+      ],
+      "content": "Take your documentation further with highlighted code lines, embedded diagrams, and custom Server/Client component composition. Highlighting lines and filenames Add filename=\"...\" , {lineNumbers} , and lineNumbers in the fenced code block metadata: export function formatPageTitle(title, section) { if (!title) return 'Untitled'; const clean = title.trim(); if (!section) return clean; return ${clean} · ${section} ; } Technical diagrams with Mermaid Any fenced block with language mermaid renders as a crisp, theme-aware diagram that adapts when toggling Light or Dark mode: Registering custom MDX components Open components/mdx/MdxComponents.jsx and add your React component to the object returned by getMdxComponents() . Every .mdx file can immediately render it without explicit imports. Only mark components 'use client' when they use state, effects, browser APIs, or Motion interactions. Static prose, tables, and Shiki blocks stay server-rendered."
+    },
+    {
+      "id": "guides/authentication",
+      "href": "/docs/guides/authentication",
+      "title": "Authentication",
+      "description": "Illustrative guide showing how to structure authenticated documentation workflows and protect client tokens.",
+      "section": "Guides",
+      "sectionSlug": "guides",
+      "keywords": [
+        "auth",
+        "authentication",
+        "bearer",
+        "token",
+        "security",
+        "example"
+      ],
+      "headings": [
+        {
+          "id": "token-flow-diagram",
+          "text": "Token flow diagram",
+          "level": 2
+        },
+        {
+          "id": "server-side-fetch-helper-example",
+          "text": "Server-side fetch helper (example)",
+          "level": 2
+        },
+        {
+          "id": "security-checklist",
+          "text": "Security checklist",
+          "level": 2
+        }
+      ],
+      "content": "This guide demonstrates general best practices for handling authentication in a sample client application interacting with placeholder API endpoints. Vellum Docs itself is a static public documentation site and does not include a built-in auth server. All tokens and URLs below ( api.example.com ) are synthetic placeholders. Token flow diagram Server-side fetch helper (example) Always read API secrets from server-only environment variables ( process.env.EXAMPLE API TOKEN ) rather than exposing them in browser bundles: export async function fetchSampleResource(resourcePath) { const token = process.env.EXAMPLE API TOKEN; if (!token) { throw new Error('Missing EXAMPLE API TOKEN in server environment.'); } const response = await fetch( https://api.example.com/v1${r Security checklist - Never commit .env.local files or raw bearer tokens to Git. - Rotate placeholder keys regularly when integrating with a real backend. - Prefer HTTP-only SameSite=Lax cookies for browser session flows. - Validate and sanitize user inputs on both client and server boundaries."
+    },
+    {
+      "id": "guides/basic-usage",
+      "href": "/docs/guides/basic-usage",
+      "title": "Basic Usage",
+      "description": "Write expressive MDX documentation using code blocks, callouts, tabs, steps, tables, and diagrams.",
+      "section": "Guides",
+      "sectionSlug": "guides",
+      "keywords": [
+        "usage",
+        "mdx",
+        "callouts",
+        "code blocks",
+        "tabs",
+        "steps"
+      ],
+      "headings": [
+        {
+          "id": "callouts",
+          "text": "Callouts",
+          "level": 2
+        },
+        {
+          "id": "multi-language-code-blocks",
+          "text": "Multi-language code blocks",
+          "level": 2
+        },
+        {
+          "id": "tabs-for-alternatives",
+          "text": "Tabs for alternatives",
+          "level": 2
+        },
+        {
+          "id": "tables",
+          "text": "Tables",
+          "level": 2
+        }
+      ],
+      "content": "MDX lets you combine readable Markdown syntax with interactive React components directly inside your documentation pages. Callouts Use callouts to emphasize prerequisites, tips, or potential gotchas: Use clear, action-oriented headings so readers can scan the Table of Contents quickly. Rendered preview: Use clear, action-oriented headings so readers can scan the Table of Contents quickly. Avoid nesting multiple callouts consecutively — concise separation keeps pages readable. Multi-language code blocks Shiki highlights JavaScript, JSX, CSS, HTML, JSON, Bash, YAML, and Markdown in both light and dark modes. Here is a sample HTML snippet: <!DOCTYPE html Sample Vellum Page Hello Documentation Tabs for alternatives Run npm install Run pnpm install Tables Standard GitHub-flavored Markdown tables automatically gain horizontal scroll containers on smaller screens: Feature Keyboard Shortcut Notes --- --- --- Open Global Search Ctrl+K / ⌘K Works from any page Close Modal / Drawer Escape Restores background scrolling Navigate Search Results ↑ / ↓ / Enter Jumps directly to matching anchor"
+    },
+    {
+      "id": "guides/customization",
+      "href": "/docs/guides/customization",
+      "title": "Customization",
+      "description": "Customize colors, typography, sidebar layout, syntax highlighting themes, and brand identity.",
+      "section": "Guides",
+      "sectionSlug": "guides",
+      "keywords": [
+        "customization",
+        "theming",
+        "tailwind",
+        "css",
+        "fonts",
+        "branding"
+      ],
+      "headings": [
+        {
+          "id": "changing-brand-accent-colors",
+          "text": "Changing brand accent colors",
+          "level": 2
+        },
+        {
+          "id": "updating-typography",
+          "text": "Updating typography",
+          "level": 2
+        },
+        {
+          "id": "changing-shiki-themes",
+          "text": "Changing Shiki themes",
+          "level": 2
+        }
+      ],
+      "content": "All visual tokens are defined once in app/globals.css using CSS custom properties mapped into Tailwind CSS v4. Changing brand accent colors Update --accent , --accent-hover , and --accent-soft for both :root (light mode) and .dark (dark mode): :root { --accent: #0ea5e9; --accent-hover: #0284c7; --accent-soft: #e0f2fe; } .dark { --accent: #38bdf8; --accent-hover: #7dd3fc; --accent-soft: rgb(56 189 248 / 0.14); } Updating typography Fonts are self-hosted via next/font/google in app/layout.jsx . Swap Inter or JetBrains Mono with any Google Font import to update the entire site with zero layout shift: import { Plus Jakarta Sans, Fira Code } from 'next/font/google'; const inter = Plus Jakarta Sans({ subsets: ['latin'], variable: '--font-inter', display: 'swap', }); const jetbrainsMono = Fira Code({ subsets: ['latin'], variable: '--font-jetbrains- Changing Shiki themes Edit themes inside lib/shiki.js to switch to any bundled Shiki theme pair (for example vitesse-light / vitesse-dark or min-light / one-dark-pro ). After adjusting accent or background colors, verify text contrast meets WCAG AA ( = 4.5:1 for body copy and = 3:1 for large text and UI controls) in both light and dark modes."
+    },
+    {
+      "id": "guides/deployment",
+      "href": "/docs/guides/deployment",
+      "title": "Deployment",
+      "description": "Build for production and deploy Vellum Docs via GitHub and Vercel or any Node.js hosting platform.",
+      "section": "Guides",
+      "sectionSlug": "guides",
+      "keywords": [
+        "deployment",
+        "vercel",
+        "github",
+        "production",
+        "build",
+        "hosting"
+      ],
+      "headings": [
+        {
+          "id": "production-verification-build",
+          "text": "Production verification build",
+          "level": 2
+        },
+        {
+          "id": "deploying-to-vercel-via-github",
+          "text": "Deploying to Vercel via GitHub",
+          "level": 2
+        },
+        {
+          "id": "hosting-checklist",
+          "text": "Hosting checklist",
+          "level": 2
+        }
+      ],
+      "content": "Vellum Docs compiles every documentation route into optimized static HTML alongside lightweight client hydration bundles. Test locally with npm run build && npm run start first. Do not publish publicly or enable paid hosting tiers without explicit approval. Production verification build Run linting, search indexing, and the Next.js production build locally: npm run lint npm run build npm run start Deploying to Vercel via GitHub Create a new GitHub repository and push your local project: git init git add . git commit -m \"Initial Vellum Docs site\" git remote add origin https://github.com/ /vellum-docs.git git push -u origin main Open your Vercel dashboard, select Add New → Project , and import your GitHub repository. Vercel automatically detects Next.js. Set NEXT PUBLIC SITE URL to your deployed domain (for example https://docs.example.com ) so canonical URLs, sitemap.xml , and robots.txt emit absolute links. Vercel runs prebuild (search indexer) followed by next build automatically on every push to main . Hosting checklist - Confirm public/search-index.json is freshly generated during build. - Verify /sitemap.xml and /robots.txt return valid responses. - Test Light, Dark, and System themes on both desktop and mobile viewports."
+    },
+    {
+      "id": "guides/integration",
+      "href": "/docs/guides/integration",
+      "title": "Integration",
+      "description": "Integrate Vellum Docs with external tools, analytics scripts, or existing monorepo applications.",
+      "section": "Guides",
+      "sectionSlug": "guides",
+      "keywords": [
+        "integration",
+        "monorepo",
+        "analytics",
+        "github",
+        "webhooks"
+      ],
+      "headings": [
+        {
+          "id": "embedding-inside-a-monorepo",
+          "text": "Embedding inside a monorepo",
+          "level": 2
+        },
+        {
+          "id": "integrating-custom-search-providers",
+          "text": "Integrating custom search providers",
+          "level": 2
+        },
+        {
+          "id": "external-documentation-links",
+          "text": "External documentation links",
+          "level": 2
+        }
+      ],
+      "content": "Because Vellum Docs uses standard Next.js App Router conventions and file-based MDX, it integrates cleanly into existing JavaScript workspaces. Embedding inside a monorepo Place your docs app inside apps/docs and point your content build scripts at shared README or MDX sources if needed: { \"scripts\": { \"docs:dev\": \"npm --workspace apps/docs run dev\", \"docs:build\": \"npm --workspace apps/docs run build\" } } Integrating custom search providers The default search modal reads public/search-index.json , generated by scripts/build-search-index.mjs . To swap in an external provider such as Algolia DocSearch or Pagefind: 1. Keep the Ctrl+K / ⌘K listener inside components/Header.jsx . 2. Replace the fetch('/search-index.json') call inside components/SearchModal.jsx with your search client query. 3. Preserve keyboard navigation, Escape handling, and accessible role=\"dialog\" attributes. External documentation links Links starting with http:// or https:// automatically receive target=\" blank\" and rel=\"noreferrer\" inside components/mdx/MdxComponents.jsx , while internal /docs/... paths use Next.js for instant client-side transitions."
+    },
+    {
+      "id": "resources/changelog",
+      "href": "/docs/resources/changelog",
+      "title": "Changelog",
+      "description": "Sample release history documenting Vellum Docs v1.0.0-sample features and milestones.",
+      "section": "Resources",
+      "sectionSlug": "resources",
+      "keywords": [
+        "changelog",
+        "releases",
+        "history",
+        "versions",
+        "updates"
+      ],
+      "headings": [
+        {
+          "id": "v100-sample--december-2026",
+          "text": "v1.0.0-sample — December 2026",
+          "level": 2
+        },
+        {
+          "id": "added",
+          "text": "Added",
+          "level": 3
+        }
+      ],
+      "content": "All notable changes for this sample starter project are listed below. v1.0.0-sample — December 2026 Added - Complete Next.js App Router documentation website in pure JavaScript ES6+ ( .js / .jsx ). - Responsive three-column desktop layout with sticky left sidebar, focused MDX column, and scroll-spy Table of Contents. - Mobile accessible navigation drawer and collapsible mobile Table of Contents. - 38 complete MDX documentation pages across Getting Started, Guides, Components, API Reference, and Resources. - 13 interactive UI component previews with Preview/Code tabs, copy buttons, variants, and Props reference tables. - Dual-theme Shiki syntax highlighting ( github-light / github-dark-dimmed ) with filenames, line numbers, and highlighted lines. - Theme-aware Mermaid diagram renderer. - Build-time full-text MDX search modal ( Ctrl+K / ⌘K ) with match highlighting, suggestions, and keyboard navigation. - Light, Dark, and System theme switcher via next-themes . - Dynamic SEO metadata, sitemap.xml , robots.txt , and custom 404 page."
+    },
+    {
+      "id": "resources/contributing",
+      "href": "/docs/resources/contributing",
+      "title": "Contributing",
+      "description": "Guidelines for contributing new documentation pages, interactive examples, and UI improvements.",
+      "section": "Resources",
+      "sectionSlug": "resources",
+      "keywords": [
+        "contributing",
+        "pull request",
+        "guidelines",
+        "docs",
+        "workflow"
+      ],
+      "headings": [
+        {
+          "id": "documentation-style-guide",
+          "text": "Documentation style guide",
+          "level": 2
+        },
+        {
+          "id": "local-contribution-workflow",
+          "text": "Local contribution workflow",
+          "level": 2
+        },
+        {
+          "id": "pull-request-checklist",
+          "text": "Pull request checklist",
+          "level": 2
+        }
+      ],
+      "content": "Contributions to documentation clarity, accessibility, and interactive component demos are welcome. Documentation style guide 1. Use clear, concise, active-voice headings. 2. Include working copyable code examples wherever possible. 3. Label fictional endpoints and sample data explicitly as illustrative examples. 4. Keep lines scannable using tables, bullet lists, and callouts sparingly. Local contribution workflow git checkout -b docs/improve-search-guide npm run build:search npm run lint npm run build Pull request checklist - [ ] Only .js , .jsx , .mjs , .css , .json , or .mdx files added (no TypeScript). - [ ] All interactive examples tested in both Light and Dark themes. - [ ] Keyboard navigation and mobile responsiveness verified. - [ ] npm run lint and npm run build succeed with zero errors."
+    },
+    {
+      "id": "resources/examples",
+      "href": "/docs/resources/examples",
+      "title": "Examples",
+      "description": "Practical patterns demonstrating CSS Modules, MDX authoring, and interactive documentation recipes.",
+      "section": "Resources",
+      "sectionSlug": "resources",
+      "keywords": [
+        "examples",
+        "recipes",
+        "patterns",
+        "css modules",
+        "jsx",
+        "bash"
+      ],
+      "headings": [
+        {
+          "id": "recipe-1-custom-css-module-callout-card",
+          "text": "Recipe 1: Custom CSS Module callout card",
+          "level": 2
+        },
+        {
+          "id": "recipe-2-adding-a-new-documentation-section",
+          "text": "Recipe 2: Adding a new documentation section",
+          "level": 2
+        },
+        {
+          "id": "recipe-3-inline-bash--json-check",
+          "text": "Recipe 3: Inline Bash + JSON check",
+          "level": 2
+        }
+      ],
+      "content": "Explore ready-to-adapt examples demonstrating key building blocks in Vellum Docs. Recipe 1: Custom CSS Module callout card .card { border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; background: var(--bg-subtle); transition: border-color 150ms ease, transform 150ms ease; } .card:hover { border-color: var(--accent); transform: translateY(-2px); } Recipe 2: Adding a new documentation section Create a new directory content/docs/sdk/ , add meta.json and your first .mdx file, then add 'sdk' to sectionOrder inside lib/site-config.js : mkdir -p content/docs/sdk npm run build:search Recipe 3: Inline Bash + JSON check node scripts/build-search-index.mjs { \"count\": 38, \"items\": [ { \"id\": \"getting-started/introduction\", \"href\": \"/docs/getting-started/introduction\", \"title\": \"Introduction\", \"section\": \"Getting Started\" } ] }"
+    },
+    {
+      "id": "resources/faq",
+      "href": "/docs/resources/faq",
+      "title": "Frequently Asked Questions",
+      "description": "Answers to common questions about authoring, search, theming, and JavaScript architecture.",
+      "section": "Resources",
+      "sectionSlug": "resources",
+      "keywords": [
+        "faq",
+        "questions",
+        "help",
+        "typescript",
+        "search",
+        "themes"
+      ],
+      "headings": [
+        {
+          "id": "does-this-project-use-typescript",
+          "text": "Does this project use TypeScript?",
+          "level": 2
+        },
+        {
+          "id": "how-does-documentation-search-work",
+          "text": "How does documentation search work?",
+          "level": 2
+        },
+        {
+          "id": "are-the-api-endpoints-real",
+          "text": "Are the API endpoints real?",
+          "level": 2
+        },
+        {
+          "id": "how-do-i-reorder-or-hide-a-page",
+          "text": "How do I reorder or hide a page?",
+          "level": 2
+        },
+        {
+          "id": "does-dark-mode-flash-on-initial-load",
+          "text": "Does dark mode flash on initial load?",
+          "level": 2
+        }
+      ],
+      "content": "Does this project use TypeScript? No. Every application file strictly uses JavaScript ES6+ ( .js , .jsx , and .mjs ). Path aliases ( @/ ) are configured via jsconfig.json . How does documentation search work? Before dev and build , scripts/build-search-index.mjs parses every .mdx file in content/docs/ , extracts titles, descriptions, keywords, headings (matching exact slug IDs), and clean body text, and outputs public/search-index.json . Opening the search modal ( Ctrl+K / ⌘K ) lazily fetches that JSON file and ranks matches client-side. Are the API endpoints real? No. All endpoints in the API Reference section use the illustrative placeholder host https://api.example.com/v1 and sample JSON payloads. How do I reorder or hide a page? Update the pages array inside the section's meta.json file to reorder pages. To remove a page from navigation and search, delete the .mdx file and rerun npm run build:search . Does dark mode flash on initial load? No. app/layout.jsx adds suppressHydrationWarning on , and next-themes applies the .dark class before paint while respecting Light, Dark, and System preferences."
+    },
+    {
+      "id": "resources/license",
+      "href": "/docs/resources/license",
+      "title": "License",
+      "description": "MIT License terms for the Vellum Docs sample documentation starter kit.",
+      "section": "Resources",
+      "sectionSlug": "resources",
+      "keywords": [
+        "license",
+        "mit",
+        "open source",
+        "copyright"
+      ],
+      "headings": [],
+      "content": "This sample developer documentation project is released under the MIT License . MIT License Copyright (c) 2026 Vellum Docs (Sample Starter) Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, includ"
+    },
+    {
+      "id": "resources/troubleshooting",
+      "href": "/docs/resources/troubleshooting",
+      "title": "Troubleshooting",
+      "description": "Diagnose and resolve common issues with search indexing, Mermaid diagrams, themes, and builds.",
+      "section": "Resources",
+      "sectionSlug": "resources",
+      "keywords": [
+        "troubleshooting",
+        "debug",
+        "fix",
+        "errors",
+        "search",
+        "mermaid",
+        "hydration"
+      ],
+      "headings": [
+        {
+          "id": "search-modal-shows-empty-or-outdated-results",
+          "text": "Search modal shows empty or outdated results",
+          "level": 2
+        },
+        {
+          "id": "theme-switcher-hydration-mismatch-warning",
+          "text": "Theme switcher hydration mismatch warning",
+          "level": 2
+        },
+        {
+          "id": "mermaid-diagram-fails-to-render",
+          "text": "Mermaid diagram fails to render",
+          "level": 2
+        },
+        {
+          "id": "build-fails-due-to-mdx-syntax-error",
+          "text": "Build fails due to MDX syntax error",
+          "level": 2
+        },
+        {
+          "id": "port-3000-is-already-in-use",
+          "text": "Port 3000 is already in use",
+          "level": 2
+        }
+      ],
+      "content": "Search modal shows empty or outdated results Run the indexer manually to verify public/search-index.json contains your latest .mdx changes: npm run build:search Theme switcher hydration mismatch warning Make sure theme-dependent UI icons wait until the component has mounted on the client ( useEffect(() = setMounted(true), []) ), matching the pattern inside components/ThemeSwitcher.jsx . Mermaid diagram fails to render Double-check your fenced diagram syntax (for example, avoid unquoted node labels containing parentheses or brackets): Build fails due to MDX syntax error Common MDX pitfalls include: - Unclosed JSX tags ( without ). - Raw < or { characters in prose (escape them or wrap them in backticks like ). - Invalid YAML indentation inside frontmatter. Port 3000 is already in use Start the dev server on an alternate port: npx next dev -p 3001"
+    }
+  ]
+}

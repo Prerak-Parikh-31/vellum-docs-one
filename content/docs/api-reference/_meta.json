@@ -1,0 +1,14 @@
+{
+  "title": "API Reference",
+  "description": "Illustrative API reference using placeholder host https://api.example.com/v1.",
+  "icon": "Code2",
+  "defaultOpen": true,
+  "pages": [
+    "api-overview",
+    "authentication",
+    "endpoints",
+    "request-examples",
+    "response-examples",
+    "error-handling"
+  ]
+}

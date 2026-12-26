@@ -1,0 +1,61 @@
+---
+title: Buttons
+description: Interactive trigger buttons supporting variants, sizes, loading indicators, and disabled states.
+keywords: [button, cta, variants, sizes, loading, disabled, interactive]
+---
+
+Buttons trigger actions or navigation events. Use the controls below to test every variant, size, loading spinner, and disabled state live.
+
+## Interactive preview
+
+<ComponentPreview
+  name="buttons"
+  title="Button Playground"
+  language="jsx"
+  code={`import { Plus, Loader2 } from 'lucide-react';
+
+export function ExampleButton({ variant = 'primary', size = 'md', loading = false, disabled = false }) {
+  return (
+    <button
+      type="button"
+      disabled={disabled || loading}
+      className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-55"
+    >
+      {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+      {loading ? 'Saving…' : 'Create Project'}
+    </button>
+  );
+}`}
+/>
+
+## Installation
+
+No extra package is required beyond `lucide-react` for optional icons. Copy the button classes directly into a reusable `components/ui/Button.jsx` component.
+
+## Variants and usage
+
+| Variant | Purpose |
+| --- | --- |
+| `primary` | Main call-to-action on a screen (limit to one per view) |
+| `secondary` | Secondary or complementary action |
+| `outline` | Neutral bordered action on light or dark surfaces |
+| `ghost` | Low-emphasis action inside toolbars and headers |
+| `danger` | Irreversible or destructive actions such as deletion |
+
+## Accessibility
+
+- Always render real `<button type="button">` elements (never clickable `<div>` tags).
+- Provide an `aria-label` when rendering an icon-only button.
+- Ensure focus rings remain clearly visible via `:focus-visible`.
+
+## Props reference
+
+<PropsTable
+  data={[
+    { name: 'variant', type: "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'", default: "'primary'", description: 'Visual style variant applied to the button.' },
+    { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Controls height, horizontal padding, and font size.' },
+    { name: 'loading', type: 'boolean', default: 'false', description: 'Shows a spinner icon and prevents repeated submissions.' },
+    { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables pointer interaction and keyboard activation.' },
+    { name: 'onClick', type: 'function', description: 'Click event handler callback.' },
+  ]}
+/>
